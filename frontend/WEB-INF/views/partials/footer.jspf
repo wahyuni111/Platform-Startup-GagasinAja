@@ -1,0 +1,18 @@
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <strong style="color:#fff; font-size:1.15rem;">gagasin.aja</strong>
+            <span class="badge" style="background:var(--yellow-poster); color:var(--navy-poster); margin-left:0.5rem;">GAGAS. BAHAS. TUNTAS.</span>
+            <p style="font-size:0.86rem; margin-top:0.35rem; color:#bfdbfe;">
+                Gagasin LMS — Platform Pendampingan Kompetisi Esai Ilmiah Pelajar &amp; Mahasiswa Nasional–Internasional.
+            </p>
+        </div>
+        <div style="text-align:right; font-size:0.88rem;">
+            <div>Instagram Resmi: <a href="https://instagram.com/gagasin.aja" target="_blank" style="color:var(--yellow-poster); font-weight:800;">@gagasin.aja</a></div>
+            <div style="margin-top:0.25rem; color:#93c5fd;">© 2026 Gagasin.Aja LMS • Java Servlet &amp; JDBC OOP</div>
+        </div>
+    </div>
+</footer>
+<script src="<%= request.getContextPath() %>/assets/js/app.js"></script>
+</body>
+</html>

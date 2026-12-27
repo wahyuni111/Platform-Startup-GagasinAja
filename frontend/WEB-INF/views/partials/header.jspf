@@ -1,0 +1,68 @@
+<%@ page import="com.gagasinaja.model.User, com.gagasinaja.util.CurrencyUtil" %>
+<%
+    User navUser = (User) request.getAttribute("currentUser");
+    if (navUser == null && session != null) {
+        navUser = (User) session.getAttribute("currentUser");
+    }
+    String ctx = request.getContextPath();
+    String flashType = (String) request.getAttribute("flashType");
+    String flashMessage = (String) request.getAttribute("flashMessage");
+    boolean navLmsUnlocked = Boolean.TRUE.equals(request.getAttribute("lmsUnlocked"));
+%>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gagasin.Aja LMS — Pelatihan Esai Juara Nasional &amp; Internasional</title>
+    <link rel="stylesheet" href="<%= ctx %>/assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="<%= ctx %>/home" class="brand">
+            <span class="brand-mark">g</span>
+            <span>
+                gagasin.aja
+                <small>GAGAS. BAHAS. TUNTAS.</small>
+            </span>
+        </a>
+        <nav class="nav-links">
+            <a href="<%= ctx %>/home" class="nav-link">Beranda &amp; Paket</a>
+            <a href="<%= ctx %>/competitions" class="nav-link">Info Lomba</a>
+            <% if (navUser != null) { %>
+                <a href="<%= ctx %>/dashboard" class="nav-link">LMS Saya</a>
+                <a href="<%= ctx %>/orders" class="nav-link">Pemesanan &amp; Bayar</a>
+                <a href="<%= ctx %>/resources" class="nav-link">Kelas &amp; Materi</a>
+                <a href="<%= ctx %>/submissions" class="nav-link">Ruang Esai</a>
+                <a href="<%= ctx %>/mentorship" class="nav-link">Mentoring</a>
+                <a href="<%= ctx %>/chat" class="nav-link">Chat Mentor</a>
+            <% } %>
+        </nav>
+        <div class="nav-actions">
+            <% if (navUser == null) { %>
+                <a href="<%= ctx %>/login" class="btn btn-outline btn-sm">Masuk</a>
+                <a href="<%= ctx %>/register" class="btn btn-yellow btn-sm">Daftar Gratis</a>
+            <% } else { %>
+                <% if ("STUDENT".equals(navUser.getRoleName())) { %>
+                    <span class="badge <%= navLmsUnlocked ? "badge-green" : "badge-yellow" %>">
+                        <%= navLmsUnlocked ? "LMS Terbuka" : "Belum Bayar / Pending" %>
+                    </span>
+                <% } %>
+                <a href="<%= ctx %>/profile" class="badge badge-blue">
+                    <%= CurrencyUtil.escapeHtml(navUser.getFullName()) %> (<%= navUser.getRoleName() %>)
+                </a>
+                <a href="<%= ctx %>/logout" class="btn btn-danger btn-sm">Keluar</a>
+            <% } %>
+        </div>
+    </div>
+</header>
+
+<div class="container" style="padding-top:1rem; padding-bottom:0;">
+    <% if (flashMessage != null && !flashMessage.isEmpty()) { %>
+        <div class="alert <%= "error".equals(flashType) ? "alert-error" : "alert-success" %>" data-autoclose="true">
+            <span><%= CurrencyUtil.escapeHtml(flashMessage) %></span>
+            <button type="button" class="btn btn-sm btn-outline" onclick="this.parentElement.remove()">Tutup</button>
+        </div>
+    <% } %>
+</div>
