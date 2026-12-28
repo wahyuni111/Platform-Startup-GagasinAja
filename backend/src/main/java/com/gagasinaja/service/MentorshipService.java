@@ -15,6 +15,7 @@ import java.util.List;
  * Service manajemen program mentoring, penjadwalan 3x sesi @1 jam (synchronized),
  * dan penyusunan timeline pengerjaan hingga submission.
  */
+// [PBO - SYNCHRONIZED, EXCEPTION & CRUD]: Mengunci penjadwalan 3 sesi agar tidak melebihi kuota (QuotaExceededException).
 public class MentorshipService {
 
     private final MentorshipDAO mentorshipDAO = new MentorshipDAO();
@@ -34,6 +35,7 @@ public class MentorshipService {
     /**
      * Synchronized method untuk mencegah dua permintaan menjadwalkan sesi melebihi kuota (3x pertemuan).
      */
+    // [PBO - SYNCHRONIZED & CUSTOM EXCEPTION]: Jika sesi sudah 3x, lempar QuotaExceededException.
     public synchronized void scheduleSession(String programId, String topic, String scheduledAt, String meetingLink)
             throws ValidationException, QuotaExceededException, DatabaseException {
         MentorshipProgram prog = mentorshipDAO.findById(programId);

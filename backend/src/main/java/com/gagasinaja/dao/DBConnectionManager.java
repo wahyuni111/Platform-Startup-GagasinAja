@@ -20,8 +20,10 @@ import java.util.Properties;
  * Mendukung mode "auto" (prioritas MySQL XAMPP, fallback H2 Embedded),
  * serta migrasi otomatis ke skema LMS & Chat Room terbaru.
  */
+// [PBO - SINGLETON PATTERN]: Menjamin hanya ada tepat 1 objek pengelola koneksi JDBC di seluruh aplikasi.
 public class DBConnectionManager {
 
+    // [PBO - STATIC & PRIVATE ENKAPSULASI]: instance disimpan milik class (static) dan final untuk URL/user yang tetap.
     private static DBConnectionManager instance;
     private final String activeMode;
     private final String jdbcUrl;
@@ -29,6 +31,7 @@ public class DBConnectionManager {
     private final String password;
     private boolean initialized = false;
 
+    // [PBO - PRIVATE CONSTRUCTOR]: Mencegah class luar membuat objek lewat 'new DBConnectionManager()', wajib lewat getInstance().
     private DBConnectionManager() throws DatabaseException {
         Properties props = loadProperties();
         String configuredMode = props.getProperty("db.mode", "auto").trim().toLowerCase();
@@ -75,6 +78,8 @@ public class DBConnectionManager {
         }
     }
 
+    // [PBO - STATIC + SYNCHRONIZED]: Bisa dipanggil langsung lewat DBConnectionManager.getInstance()
+    // dan dikunci synchronized agar aman jika 2 thread memanggil secara bersamaan.
     public static synchronized DBConnectionManager getInstance() throws DatabaseException {
         if (instance == null) {
             instance = new DBConnectionManager();
@@ -148,6 +153,7 @@ public class DBConnectionManager {
         }
     }
 
+    // [PBO - SYNCHRONIZED INITIALIZER]: Mencegah 2 request membuat tabel database ganda secara bersamaan.
     public synchronized void ensureSchemaAndSeed() throws DatabaseException {
         if (initialized) {
             return;

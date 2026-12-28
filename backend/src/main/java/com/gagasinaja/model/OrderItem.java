@@ -6,16 +6,18 @@ import java.io.Serializable;
  * Item paket layanan di dalam satu Order (mendukung pemilihan lebih dari 1 paket sekaligus).
  * Terikat secara KOMPOSISI dengan Order (Order *-- OrderItem).
  */
+// [PBO - ENKAPSULASI PENUH & RELASI KOMPOSISI]: Semua atribut bersifat private final; bagian eksklusif dari 1 objek Order.
 public class OrderItem implements Serializable {
 
     private final String itemId;
-    private final String orderId;
+    private final String orderId; // [PBO - RELASI KOMPOSISI]: Terikat ke induk Order.
     private final String packageCode;       // PROOFREADING, REGULER_BATCH, ONE_ON_ONE
     private final String packageLabel;
     private final String participationMode; // INDIVIDU atau TIM
     private final int pageCount;
     private final double subtotal;
 
+    // [PBO - CONSTRUCTOR]: Mengisi data item transaksi secara utuh sejak objek dibuat.
     public OrderItem(String itemId, String orderId, String packageCode, String packageLabel,
                      String participationMode, int pageCount, double subtotal) {
         this.itemId = itemId;

@@ -5,10 +5,12 @@ import java.io.Serializable;
 /**
  * Sesi pertemuan mentoring @1 jam (Komposisi di dalam MentorshipProgram).
  */
+// [PBO - ENKAPSULASI & RELASI KOMPOSISI (MentorshipProgram -> MentorshipSession)]:
+// Data jadwal sesi disembunyikan lewat modifier 'private' dan selalu bergantung pada program induknya.
 public class MentorshipSession implements Serializable {
 
     private final String sessionId;
-    private final String programId;
+    private final String programId; // [PBO - KOMPOSISI]: ID program pendampingan induk.
     private int sessionNumber;
     private String topic;
     private String scheduledAt;

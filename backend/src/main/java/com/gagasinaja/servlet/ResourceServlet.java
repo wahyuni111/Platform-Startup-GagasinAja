@@ -18,6 +18,7 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * Servlet Pusat Sumber Belajar (EssayModule & EssayTemplate) dengan kontrol akses paket.
  */
+// [PBO - INHERITANCE (extends BaseServlet) & POLYMORPHISM (LearningResource)]: Mengelola akses & CRUD modul/template LMS.
 @WebServlet("/resources")
 public class ResourceServlet extends BaseServlet {
 

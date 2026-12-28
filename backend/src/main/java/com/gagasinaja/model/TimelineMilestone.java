@@ -7,10 +7,12 @@ import java.time.LocalDate;
  * Langkah penyusunan timeline pengerjaan esai hingga submission (One on One).
  * Terikat secara KOMPOSISI dengan MentorshipProgram.
  */
+// [PBO - ENKAPSULASI & RELASI KOMPOSISI (MentorshipProgram -> TimelineMilestone)]:
+// Target pengerjaan esai yang hanya hidup selama MentorshipProgram ada.
 public class TimelineMilestone implements Serializable {
 
     private final String milestoneId;
-    private final String programId;
+    private final String programId; // [PBO - KOMPOSISI]: ID program induk.
     private String stepName;
     private LocalDate targetDate;
     private boolean completed;

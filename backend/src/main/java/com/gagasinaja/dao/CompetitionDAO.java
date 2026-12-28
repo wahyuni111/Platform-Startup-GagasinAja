@@ -14,8 +14,10 @@ import java.util.List;
 /**
  * JDBC DAO untuk katalog kompetisi esai (Competition Hub) dengan operasi penuh CRUD.
  */
+// [PBO - INTERFACE REALIZATION & JDBC]: Mengimplementasikan kontrak CrudRepository khusus untuk entitas Competition.
 public class CompetitionDAO implements CrudRepository<Competition, String> {
 
+    // [PBO - OVERRIDING & JDBC PreparedStatement]: Simpan data lomba baru lewat parameter '?' agar aman.
     @Override
     public void save(Competition comp) throws DatabaseException {
         String sql = "INSERT INTO competitions (competition_id, title, organizer, theme, target_level, "

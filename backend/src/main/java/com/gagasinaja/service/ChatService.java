@@ -15,11 +15,13 @@ import java.util.List;
 /**
  * Service Room Chat internal Gagasin LMS (konsultasi Student <-> Mentor & Forum Kelas).
  */
+// [PBO - SYNCHRONIZED, EXCEPTION & CRUD CHAT]: Mengatur izin room chat LMS serta kirim/edit/hapus pesan secara thread-safe.
 public class ChatService {
 
     private final ChatDAO chatDAO = new ChatDAO();
     private final PackageOrderDAO orderDAO = new PackageOrderDAO();
 
+    // [PBO - COLLECTION (List<ChatRoom>)]: Menyaring hanya room yang boleh dibuka oleh user terkait.
     public List<ChatRoom> getAccessibleRooms(User user) throws DatabaseException {
         List<ChatRoom> all = chatDAO.findAll();
         List<String> activePackages = "STUDENT".equalsIgnoreCase(user.getRoleName())
@@ -50,6 +52,7 @@ public class ChatService {
         return room;
     }
 
+    // [PBO - SYNCHRONIZED]: Mengamankan pengiriman pesan agar urutan pesan di Room Chat tetap konsisten.
     public synchronized void sendMessage(User sender, String roomId, String content)
             throws ValidationException, UnauthorizedException, DatabaseException {
         String cleanContent = ValidationUtil.requireNonBlank(content, "Isi pesan");

@@ -14,11 +14,14 @@ import javax.servlet.http.HttpServletResponse;
  * Servlet untuk menampilkan foto bukti transfer yang diunggah peserta
  * secara aman kepada Student pemilik maupun Admin verifikator.
  */
+// [PBO - INHERITANCE (extends BaseServlet) & STATIC FINAL CONSTANT]: Melayani gambar bukti transfer dengan cek keamanan sesi & path.
 @WebServlet("/media/payment")
 public class MediaServlet extends BaseServlet {
 
+    // [PBO - STATIC FINAL CONSTANT]: Lokasi folder upload tetap dan dipakai bersama oleh PackageOrderServlet & MediaServlet.
     public static final String UPLOAD_DIR = "uploads/payments";
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Membaca file gambar aman dan mengirimkannya sebagai HTTP response biner.
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if (requireUser(req, resp) == null) return;

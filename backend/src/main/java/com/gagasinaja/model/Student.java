@@ -9,23 +9,26 @@ import java.util.List;
  * Subclass User untuk peserta Pelajar (SMA/SMK/MA) dan Mahasiswa.
  * Menerapkan Constructor Overloading, Inheritance, Overriding, dan Collection (List).
  */
+// [PBO - INHERITANCE (Generalisasi -> Spesialisasi)]: Keyword 'extends User' membuat Student mewarisi seluruh sifat dari User.
 public class Student extends User {
 
+    // [PBO - ENKAPSULASI (private)]: Data khusus Student disimpan private dan diakses lewat getter/setter.
     private String educationLevel; // PELAJAR atau MAHASISWA
     private String institution;
+    // [PBO - COLLECTION (List) & RELASI AGREGASI]: Menyimpan daftar ID lomba incaran; jika Student dihapus, data Competition tetap ada.
     private final List<String> bookmarkedCompetitionIds;
 
-    // Constructor Overloading 1: untuk registrasi akun baru
+    // [PBO - CONSTRUCTOR OVERLOADING 1]: Dipakai saat pendaftaran user baru (tanpa bookmark awal, memanggil constructor ke-2 lewat 'this(...)').
     public Student(String userId, String fullName, String email, String passwordHash,
                    String phoneWhatsApp, String educationLevel, String institution) {
         this(userId, fullName, email, passwordHash, phoneWhatsApp, true, educationLevel, institution, new ArrayList<>());
     }
 
-    // Constructor Overloading 2: untuk rekonstruksi lengkap dari database JDBC
+    // [PBO - CONSTRUCTOR OVERLOADING 2]: Dipakai saat membaca data lengkap dari database JDBC.
     public Student(String userId, String fullName, String email, String passwordHash,
                    String phoneWhatsApp, boolean active, String educationLevel,
                    String institution, List<String> bookmarkedCompetitionIds) {
-        super(userId, fullName, email, passwordHash, phoneWhatsApp, active);
+        super(userId, fullName, email, passwordHash, phoneWhatsApp, active); // Memanggil constructor induk (User)
         this.educationLevel = (educationLevel == null || educationLevel.isEmpty()) ? "MAHASISWA" : educationLevel.toUpperCase();
         this.institution = institution;
         this.bookmarkedCompetitionIds = (bookmarkedCompetitionIds != null)
@@ -33,6 +36,7 @@ public class Student extends User {
                 : new ArrayList<>();
     }
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Mengisi method abstract getRoleName() dari induk User khusus untuk peran STUDENT.
     @Override
     public String getRoleName() {
         return "STUDENT";

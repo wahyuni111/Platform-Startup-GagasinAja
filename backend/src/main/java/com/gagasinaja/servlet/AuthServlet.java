@@ -16,11 +16,13 @@ import javax.servlet.http.HttpSession;
 /**
  * Servlet autentikasi, registrasi cepat Pelajar/Mahasiswa, manajemen HttpSession, dan profil.
  */
+// [PBO - INHERITANCE (extends BaseServlet) & HTTPSESSION]: Mengatur login/register/logout/profile dan menyimpan user di sesi HTTP.
 @WebServlet(urlPatterns = {"/login", "/register", "/logout", "/profile"})
 public class AuthServlet extends BaseServlet {
 
     private final AuthService authService = new AuthService();
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Memproses request HTTP GET serta menghapus session saat logout.
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String path = req.getServletPath();

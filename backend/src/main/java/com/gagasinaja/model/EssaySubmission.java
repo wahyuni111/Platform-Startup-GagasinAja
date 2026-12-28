@@ -18,10 +18,11 @@ import java.util.List;
  * - Method Overloading (addRevision)
  * - Komposisi dengan EssayReview
  */
+// [PBO - INTERFACE REALIZATION (implements Reviewable)]: Wajib mengisi method kontrak review esai.
 public class EssaySubmission implements Reviewable, Serializable {
 
-    private final String submissionId;
-    private final String studentId;
+    private final String submissionId; // [PBO - FINAL & PRIVATE]: ID naskah permanen & terenkapsulasi.
+    private final String studentId;    // [PBO - RELASI ASOSIASI]: Terhubung ke ID Student penulis esai.
     private String studentName;
     private String orderId;
     private String competitionId;
@@ -33,6 +34,7 @@ public class EssaySubmission implements Reviewable, Serializable {
     private String submissionType; // PROOFREADING, BATCH_TASK, ONE_ON_ONE
     private int remainingRevisions;
     private String status; // MENUNGGU_REVIEW, PERLU_REVISI, SELESAI
+    // [PBO - COLLECTION & RELASI KOMPOSISI]: Log revisi & hasil review dimiliki penuh oleh EssaySubmission.
     private final List<RevisionLog> revisions;
     private final List<EssayReview> reviews;
     private String createdAt;
@@ -40,6 +42,7 @@ public class EssaySubmission implements Reviewable, Serializable {
     /**
      * Static Nested Class untuk mencatat riwayat versi perbaikan naskah.
      */
+    // [PBO - STATIC NESTED CLASS]: Cetakan log revisi yang menempel secara static di dalam EssaySubmission.
     public static class RevisionLog implements Serializable {
         private final int versionNumber;
         private final String fileUrl;
@@ -101,6 +104,8 @@ public class EssaySubmission implements Reviewable, Serializable {
      * Synchronized method: mencegah race condition saat dua HTTP request
      * mengonsumsi kuota revisi terakhir secara bersamaan.
      */
+    // [PBO - SYNCHRONIZED & CUSTOM EXCEPTION]: Keyword 'synchronized' mengunci method agar 2 request paralel tidak bisa
+    // mengurangi kuota revisi bersamaan; melempar QuotaExceededException jika sisa kuota = 0.
     public synchronized void consumeRevisionQuota() throws QuotaExceededException {
         if (remainingRevisions <= 0) {
             throw new QuotaExceededException("Kuota revisi untuk naskah ini sudah habis.");
@@ -111,6 +116,7 @@ public class EssaySubmission implements Reviewable, Serializable {
     /**
      * Method Overloading 1: unggah revisi tanpa mengubah jumlah halaman.
      */
+    // [PBO - METHOD OVERLOADING 1]: Versi 2 parameter (fileUrl, note).
     public void addRevision(String newFileUrl, String note) throws QuotaExceededException {
         consumeRevisionQuota();
         int nextVersion = revisions.size() + 2;
@@ -123,6 +129,7 @@ public class EssaySubmission implements Reviewable, Serializable {
     /**
      * Method Overloading 2: unggah revisi sekaligus memperbarui jumlah halaman terbaru.
      */
+    // [PBO - METHOD OVERLOADING 2]: Nama sama (addRevision), tetapi menerima 3 parameter (+ newPageCount).
     public void addRevision(String newFileUrl, String note, int newPageCount) throws QuotaExceededException {
         addRevision(newFileUrl, note);
         if (newPageCount > 0) {
@@ -142,6 +149,7 @@ public class EssaySubmission implements Reviewable, Serializable {
         }
     }
 
+    // [PBO - METHOD OVERRIDING DARI INTERFACE Reviewable]: Implementasi nyata kontrak Reviewable.
     @Override
     public void submitForReview() {
         this.status = "MENUNGGU_REVIEW";

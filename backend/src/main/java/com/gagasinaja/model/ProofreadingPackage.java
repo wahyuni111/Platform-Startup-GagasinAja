@@ -15,14 +15,17 @@ import java.util.List;
  * Menerapkan: Static Nested Class (PriceTier), Static Final Constant,
  * Method Overriding, dan Method Overloading (calculatePrice).
  */
+// [PBO - INHERITANCE (extends ServicePackage)]: Subclass konkret yang mewarisi ServicePackage dan mengisi method abstraknya.
 public class ProofreadingPackage extends ServicePackage {
 
+    // [PBO - STATIC FINAL CONSTANT]: Konstanta milik class (nilai tetap dan sama untuk semua objek Proofreading).
     public static final double EXTRA_PAGE_FEE = 1000.0;
     public static final int INCLUDED_REVISIONS = 1;
 
     /**
      * Static Nested Class untuk menyimpan aturan rentang harga per jumlah halaman.
      */
+    // [PBO - STATIC NESTED CLASS]: Class di dalam class dengan keyword 'static'; bisa dipakai langsung tanpa objek luarnya.
     public static class PriceTier {
         private final int minPage;
         private final int maxPage;
@@ -49,12 +52,14 @@ public class ProofreadingPackage extends ServicePackage {
         }
     }
 
+    // [PBO - COLLECTION (List<PriceTier>)]: Menyimpan daftar paket halaman sebagai objek List yang terurut.
     private static final List<PriceTier> TIERS = Arrays.asList(
             new PriceTier(1, 7, 20000.0, "Maksimal 7 halaman"),
             new PriceTier(8, 12, 35000.0, "8 - 12 halaman"),
             new PriceTier(13, 15, 40000.0, "13 - 15 halaman")
     );
 
+    // [PBO - CONSTRUCTOR]: Mengisi data paket awal lewat constructor induk 'super(...)'.
     public ProofreadingPackage() {
         super(
                 "PROOFREADING",
@@ -69,6 +74,7 @@ public class ProofreadingPackage extends ServicePackage {
         );
     }
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Mengisi method abstrak calculatePrice(int) sesuai aturan harga per halaman.
     @Override
     public double calculatePrice(int pageCount) {
         if (pageCount <= 0) {
@@ -87,6 +93,7 @@ public class ProofreadingPackage extends ServicePackage {
     /**
      * Method Overloading: menghitung harga proofreading dengan kode promo opsional.
      */
+    // [PBO - METHOD OVERLOADING]: Nama method sama (calculatePrice), tetapi punya 2 parameter (tambah promoCode).
     public double calculatePrice(int pageCount, String promoCode) {
         double normalPrice = calculatePrice(pageCount);
         if (promoCode != null && promoCode.trim().equalsIgnoreCase("PEJUANG10")) {

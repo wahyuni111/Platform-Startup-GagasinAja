@@ -14,6 +14,7 @@ import java.util.List;
  * Service pusat informasi kompetisi dengan contoh nyata Method Overloading
  * pada method pencarian searchCompetitions(...).
  */
+// [PBO - METHOD OVERLOADING & CRUD SERVICE]: Menunjukkan Overloading pencarian lomba dan operasi Update lomba.
 public class CompetitionService {
 
     private final CompetitionDAO competitionDAO = new CompetitionDAO();
@@ -26,6 +27,7 @@ public class CompetitionService {
     /**
      * Method Overloading 1: Cari kompetisi hanya berdasarkan kata kunci judul/tema/penyelenggara.
      */
+    // [PBO - METHOD OVERLOADING 1]: Versi ringan hanya 1 parameter kata kunci (meneruskan ke versi 3 parameter).
     public List<Competition> searchCompetitions(String keyword) throws DatabaseException {
         return searchCompetitions(keyword, "ALL", false);
     }
@@ -33,6 +35,7 @@ public class CompetitionService {
     /**
      * Method Overloading 2: Cari kompetisi dengan filter jenjang (PELAJAR/MAHASISWA/UMUM) & filter gratis.
      */
+    // [PBO - METHOD OVERLOADING 2]: Nama sama (searchCompetitions), parameter lebih lengkap (keyword, targetLevel, freeOnly).
     public List<Competition> searchCompetitions(String keyword, String targetLevel, boolean freeOnly)
             throws DatabaseException {
         List<Competition> all = competitionDAO.findAll();

@@ -16,6 +16,8 @@ import java.util.List;
  * Service pengumpulan esai, review mentor, revisi dengan proteksi synchronized,
  * serta operasi Update dan Delete naskah.
  */
+// [PBO - SYNCHRONIZED, OVERLOADING, EXCEPTION & UPDATE/DELETE]:
+// Mengatur pengumpulan draf, revisi aman multi-thread, serta update & delete data naskah.
 public class SubmissionService {
 
     private final SubmissionDAO submissionDAO = new SubmissionDAO();
@@ -57,6 +59,8 @@ public class SubmissionService {
     /**
      * Synchronized agar pengurangan kuota revisi pada objek yang sama aman dari race condition.
      */
+    // [PBO - SYNCHRONIZED + POLYMORPHISM OVERLOADING]: Kunci thread saat cek & potong kuota revisi,
+    // lalu pilih salah satu versi addRevision() sesuai ada/tidaknya perubahan halaman.
     public synchronized void submitRevision(String studentId, String submissionId, String newFileUrl,
                                           String note, int newPageCount)
             throws ValidationException, UnauthorizedException, QuotaExceededException, DatabaseException {

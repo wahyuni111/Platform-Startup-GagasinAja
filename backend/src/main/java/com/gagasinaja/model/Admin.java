@@ -6,16 +6,20 @@ import java.util.List;
 /**
  * Subclass User untuk Tim / Admin operasional Gagasin.Aja.
  */
+// [PBO - INHERITANCE (extends User)]: Subclass khusus tim pengelola Gagasin.Aja.
 public class Admin extends User {
 
+    // [PBO - ENKAPSULASI (private)]: Data divisi admin hanya boleh diubah lewat setter resmi.
     private String adminDivision;
 
+    // [PBO - CONSTRUCTOR]: Inisialisasi akun Admin dengan meneruskan field dasar ke superclass User.
     public Admin(String userId, String fullName, String email, String passwordHash,
                  String phoneWhatsApp, boolean active, String adminDivision) {
         super(userId, fullName, email, passwordHash, phoneWhatsApp, active);
         this.adminDivision = (adminDivision == null || adminDivision.isEmpty()) ? "Operasional" : adminDivision;
     }
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Identitas peran khusus ADMIN.
     @Override
     public String getRoleName() {
         return "ADMIN";

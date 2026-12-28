@@ -16,8 +16,10 @@ import java.util.List;
 /**
  * JDBC DAO untuk MentorshipProgram, MentorshipSession, dan TimelineMilestone (Komposisi).
  */
+// [PBO - INTERFACE REALIZATION & JDBC]: Kontrak CRUD untuk MentorshipProgram serta anak komposisinya (Session & Milestone).
 public class MentorshipDAO implements CrudRepository<MentorshipProgram, String> {
 
+    // [PBO - OVERRIDING & PREPARED STATEMENT]: Memasukkan data program mentoring baru ke database.
     @Override
     public void save(MentorshipProgram prog) throws DatabaseException {
         String sql = "INSERT INTO mentorship_programs (program_id, order_id, student_id, mentor_id, program_type, max_sessions, status) "

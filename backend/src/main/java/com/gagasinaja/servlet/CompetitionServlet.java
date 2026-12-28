@@ -18,6 +18,8 @@ import javax.servlet.http.HttpServletResponse;
  * Servlet Pusat Informasi Kompetisi (Competition Hub) dengan filter overloaded
  * dan operasi CRUD lengkap oleh Admin.
  */
+// [PBO - INHERITANCE (extends BaseServlet) & OVERLOADING CALL]:
+// Memanggil method overloaded searchCompetitions() serta menjalankan CRUD + bookmark lomba.
 @WebServlet("/competitions")
 public class CompetitionServlet extends BaseServlet {
 

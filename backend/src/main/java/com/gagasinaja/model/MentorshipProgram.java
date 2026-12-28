@@ -9,10 +9,11 @@ import java.util.List;
  * Program bimbingan aktif untuk Kelas Reguler / Batch dan Kelas One on One.
  * Memiliki relasi KOMPOSISI dengan MentorshipSession dan TimelineMilestone.
  */
+// [PBO - ENKAPSULASI, COLLECTION & RELASI KOMPOSISI]: Mengelola sesi dan milestone milik 1 program pendampingan.
 public class MentorshipProgram implements Serializable {
 
-    private final String programId;
-    private final String orderId;
+    private final String programId; // [PBO - FINAL & PRIVATE]: Identitas tetap & terenkapsulasi.
+    private final String orderId;   // [PBO - RELASI ASOSIASI]: Terhubung ke transaksi Order.
     private final String studentId;
     private String studentName;
     private String mentorId;
@@ -20,6 +21,7 @@ public class MentorshipProgram implements Serializable {
     private final String programType; // REGULER_BATCH atau ONE_ON_ONE
     private final int maxSessions;
     private String status; // AKTIF, SELESAI, DIBATALKAN
+    // [PBO - RELASI KOMPOSISI & COLLECTION (List)]: Daftar sesi & milestone terikat mati ke MentorshipProgram ini.
     private final List<MentorshipSession> sessions;
     private final List<TimelineMilestone> milestones;
 

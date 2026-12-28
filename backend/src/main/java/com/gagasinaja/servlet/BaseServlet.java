@@ -18,10 +18,13 @@ import javax.servlet.http.HttpSession;
  * Superclass Servlet bersama untuk menangani HttpSession, otorisasi peran,
  * validasi akses LMS (payment gate), flash message, dan forwarding ke JSP.
  */
+// [PBO - ABSTRACT CLASS & INHERITANCE (Multi-level)]:
+// Mewarisi HttpServlet sebagai cetakan induk bersama untuk seluruh Servlet web agar kode session/otorisasi tidak diulang-ulang.
 public abstract class BaseServlet extends HttpServlet {
 
     private final PackageOrderDAO baseOrderDAO = new PackageOrderDAO();
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Menimpa method bawaan Tomcat saat Servlet pertama kali dimuat.
     @Override
     public void init() throws ServletException {
         super.init();
@@ -36,6 +39,7 @@ public abstract class BaseServlet extends HttpServlet {
         DBConnectionManager.getInstance().ensureSchemaAndSeed();
     }
 
+    // [PBO - HTTPSESSION & PROTECTED MODIFIER]: Bisa dipanggil seluruh servlet anak untuk mengambil User yang sedang login di sesi HTTP.
     protected User getLoggedUser(HttpServletRequest req) {
         HttpSession session = req.getSession(false);
         if (session == null) {
@@ -69,6 +73,7 @@ public abstract class BaseServlet extends HttpServlet {
         throw new UnauthorizedException("Akses ditolak. Fitur ini tidak tersedia untuk peran " + user.getRoleName() + ".");
     }
 
+    // [PBO - PAYMENT GATE & OTORISASI]: Membuka akses fitur LMS hanya jika Admin/Mentor atau Student sudah punya paket tervalidasi.
     protected boolean isLmsUnlocked(User user) throws DatabaseException {
         if (user == null) return false;
         if ("ADMIN".equalsIgnoreCase(user.getRoleName()) || "MENTOR".equalsIgnoreCase(user.getRoleName())) {

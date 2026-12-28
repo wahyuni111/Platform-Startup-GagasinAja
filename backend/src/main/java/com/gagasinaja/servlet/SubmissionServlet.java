@@ -18,6 +18,8 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * Servlet Ruang Kerja Esai LMS (dikunci hingga pembayaran divalidasi Admin).
  */
+// [PBO - INHERITANCE (extends BaseServlet), PAYMENT GATE & EXCEPTION CATCHING]:
+// Mengunci ruang esai lewat isLmsUnlocked() dan menangkap custom exception ke pesan UI.
 @WebServlet("/submissions")
 public class SubmissionServlet extends BaseServlet {
 

@@ -20,22 +20,26 @@ import java.util.Set;
  * JDBC DAO untuk entitas User (Student, Mentor, Admin).
  * Mengimplementasikan CrudRepository<User, String> dan memetakan baris SQL ke subclass User secara polimorfik.
  */
+// [PBO - INTERFACE REALIZATION (implements CrudRepository) & POLYMORPHISM]:
+// Mengisi kontrak generik CRUD untuk entitas User dan menyimpan/memetakan subclass Student, Mentor, & Admin secara polimorfik.
 public class UserDAO implements CrudRepository<User, String> {
 
+    // [PBO - METHOD OVERRIDING & JDBC PreparedStatement]: Mengisi method save() dari interface + cegah SQL Injection lewat '?'.
     @Override
     public void save(User user) throws DatabaseException {
         String sql = "INSERT INTO users (user_id, full_name, email, password_hash, phone_whatsapp, role, "
                 + "education_level, institution, expertise_tags, bio, admin_division, is_active) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DBConnectionManager.getInstance().getConnection();
+        try (Connection conn = DBConnectionManager.getInstance().getConnection(); // [PBO - DEPENDENCY]: Meminta koneksi ke Singleton DBConnectionManager.
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, user.getUserId());
             ps.setString(2, user.getFullName());
             ps.setString(3, user.getEmail());
             ps.setString(4, user.getPasswordHash());
             ps.setString(5, user.getPhoneWhatsApp());
-            ps.setString(6, user.getRoleName());
+            ps.setString(6, user.getRoleName()); // [PBO - DYNAMIC POLYMORPHISM]: Otomatis memanggil getRoleName() milik Student/Mentor/Admin.
 
+            // [PBO - DOWNCASTING POLYMORPHISM (instanceof)]: Cek tipe objek asli untuk mengambil atribut khusus tiap subclass.
             if (user instanceof Student) {
                 Student s = (Student) user;
                 ps.setString(7, s.getEducationLevel());

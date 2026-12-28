@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * Servlet Program Mentoring LMS (3x Sesi @1 Jam & Timeline Submission One on One).
  */
+// [PBO - INHERITANCE (extends BaseServlet) & PAYMENT GATE]: Mengatur jadwal 3 sesi & timeline setelah pembayaran tervalidasi.
 @WebServlet("/mentorship")
 public class MentorshipServlet extends BaseServlet {
 

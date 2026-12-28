@@ -6,10 +6,12 @@ import java.io.Serializable;
  * Hasil peninjauan atau proofreading naskah dari Mentor.
  * Terikat secara KOMPOSISI dengan EssaySubmission.
  */
+// [PBO - ENKAPSULASI & RELASI KOMPOSISI (EssaySubmission -> EssayReview)]:
+// Semua field bersifat private; data review ini bergantung penuh pada keberadaan EssaySubmission.
 public class EssayReview implements Serializable {
 
     private final String reviewId;
-    private final String submissionId;
+    private final String submissionId; // [PBO - KOMPOSISI]: Menunjuk ke naskah induk.
     private final String mentorId;
     private String mentorName;
     private int score;

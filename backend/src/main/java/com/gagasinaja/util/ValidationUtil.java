@@ -6,11 +6,14 @@ import java.util.UUID;
 /**
  * Final utility class untuk validasi input form dan pembuatan ID unik.
  */
+// [PBO - FINAL CLASS]: Tidak dapat dijadikan induk (extends) agar aturan validasi tetap konsisten.
 public final class ValidationUtil {
 
+    // [PBO - PRIVATE CONSTRUCTOR]: Mencegah pembuatan objek karena seluruh helper bersifat static.
     private ValidationUtil() {
     }
 
+    // [PBO - STATIC METHOD & EXCEPTION THROWING]: Bisa dipanggil tanpa objek dan melempar custom ValidationException jika input kosong.
     public static String requireNonBlank(String value, String fieldLabel) throws ValidationException {
         if (value == null || value.trim().isEmpty()) {
             throw new ValidationException(fieldLabel + " wajib diisi.");
