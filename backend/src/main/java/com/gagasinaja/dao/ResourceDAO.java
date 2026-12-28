@@ -15,8 +15,10 @@ import java.util.List;
 /**
  * JDBC DAO untuk Pusat Sumber Belajar (EssayModule & EssayTemplate).
  */
+// [PBO - INTERFACE REALIZATION & POLYMORPHISM]: Memetakan abstraksi LearningResource (EssayModule / EssayTemplate) ke SQL.
 public class ResourceDAO implements CrudRepository<LearningResource, String> {
 
+    // [PBO - METHOD OVERRIDING & instanceof]: Menyimpan modul atau template berbeda secara polimorfik ke 1 tabel.
     @Override
     public void save(LearningResource res) throws DatabaseException {
         String sql = "INSERT INTO learning_resources (resource_id, title, resource_type, category, description, "

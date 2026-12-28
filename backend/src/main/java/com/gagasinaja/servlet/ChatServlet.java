@@ -19,6 +19,8 @@ import javax.servlet.http.HttpServletResponse;
  * Servlet Room Chat Gagasin LMS (konsultasi langsung Student/Tim <-> Mentor
  * serta Forum Diskusi Kelas Reguler & Lounge Pejuang di dalam LMS).
  */
+// [PBO - INHERITANCE (extends BaseServlet), PAYMENT GATE & REALTIME CHAT]:
+// Ruang komunikasi internal LMS pengganti WhatsApp Group, hanya terbuka setelah isLmsUnlocked().
 @WebServlet("/chat")
 public class ChatServlet extends BaseServlet {
 

@@ -15,8 +15,10 @@ import java.util.List;
  * - Final Field (orderId) & Final Method (calculateTotal)
  * - Komposisi dengan OrderItem (1 : 1..*) dan Payment (1 : 0..1)
  */
+// [PBO - INTERFACE REALIZATION (implements Payable)]: Class Order menandatangani kontrak Payable.
 public class Order implements Payable, Serializable {
 
+    // [PBO - FINAL & PRIVATE ENKAPSULASI]: orderId/studentId dikunci (final) dan semua field dilindungi modifier private.
     private final String orderId;
     private final String studentId;
     private String studentName;
@@ -30,17 +32,19 @@ public class Order implements Payable, Serializable {
     private String orderStatus; // PENDING, ACTIVE, COMPLETED, CANCELLED
     private String notes;
     private String createdAt;
+    // [PBO - COLLECTION & RELASI KOMPOSISI (Composition)]: Daftar OrderItem & objek Payment terikat mati pada Order.
+    // Jika Order dihapus di DB, semua OrderItem dan Payment miliknya otomatis ikut terhapus (ON DELETE CASCADE).
     private final List<OrderItem> items; // Komposisi 1 : 1..*
     private Payment payment;             // Komposisi 1 : 0..1
 
-    // Constructor 1: Order baru (multi-paket)
+    // [PBO - CONSTRUCTOR OVERLOADING 1]: Membuat pesanan baru (otomatis memanggil Constructor 2 lewat 'this(...)').
     public Order(String orderId, String studentId, String packageCode, String participationMode,
                  int pageCount, String promoCode, double totalAmount, String notes) {
         this(orderId, studentId, null, null, null, packageCode, participationMode,
              pageCount, promoCode, totalAmount, "PENDING", notes, null);
     }
 
-    // Constructor 2: Rekonstruksi lengkap dari JDBC ResultSet
+    // [PBO - CONSTRUCTOR OVERLOADING 2]: Memuat seluruh data pesanan dari database JDBC.
     public Order(String orderId, String studentId, String studentName, String teamId, String teamName,
                  String packageCode, String participationMode, int pageCount, String promoCode,
                  double totalAmount, String orderStatus, String notes, String createdAt) {
@@ -85,6 +89,7 @@ public class Order implements Payable, Serializable {
         this.payment = payment;
     }
 
+    // [PBO - OVERRIDE + FINAL METHOD]: Mengimplementasi method Payable sekaligus menguncinya dengan 'final' agar tidak di-override.
     @Override
     public final double calculateTotal() {
         if (items.isEmpty()) {

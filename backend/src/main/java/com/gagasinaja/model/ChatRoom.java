@@ -15,16 +15,20 @@ import java.util.List;
  * - Relasi KOMPOSISI dengan ChatMessage (1 : 0..*)
  * - Relasi AGREGASI dengan User (anggota room tetap hidup bila room dihapus)
  */
+// [PBO - ENKAPSULASI, COLLECTION, AGREGASI & KOMPOSISI]:
+// Ruang chat internal LMS yang menggantikan WA Group.
 public class ChatRoom implements Serializable {
 
     private final String roomId;
     private String roomName;
     private String roomType;         // MENTOR_DIRECT, BATCH_CLASS, PEJUANG_LOUNGE
     private String requiredPackage;  // REGULER_BATCH, ONE_ON_ONE, PROOFREADING, ANY_PAID
-    private String studentId;
-    private String mentorId;
+    private String studentId;        // [PBO - RELASI ASOSIASI]: Referensi ID Student.
+    private String mentorId;         // [PBO - RELASI ASOSIASI]: Referensi ID Mentor.
     private String description;
+    // [PBO - RELASI AGREGASI]: Jika ChatRoom dihapus, akun user anggota (memberIds) tetap ada di database.
     private final List<String> memberIds;     // Agregasi o-- User
+    // [PBO - RELASI KOMPOSISI]: Jika ChatRoom dihapus, seluruh pesan di dalamnya ikut terhapus.
     private final List<ChatMessage> messages; // Komposisi *-- ChatMessage
 
     public ChatRoom(String roomId, String roomName, String roomType, String requiredPackage,
@@ -40,6 +44,7 @@ public class ChatRoom implements Serializable {
         this.messages = new ArrayList<>();
     }
 
+    // [PBO - SYNCHRONIZED]: Mengunci penulisan pesan agar rapi saat banyak user chat bersamaan.
     public synchronized void addMessage(ChatMessage msg) {
         if (msg != null) {
             this.messages.add(msg);

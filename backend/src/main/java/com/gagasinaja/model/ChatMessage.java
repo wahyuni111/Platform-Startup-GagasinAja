@@ -5,10 +5,12 @@ import java.io.Serializable;
 /**
  * Pesan di dalam Room Chat LMS Gagasin.Aja (terikat secara KOMPOSISI dengan ChatRoom).
  */
+// [PBO - ENKAPSULASI & RELASI KOMPOSISI (ChatRoom -> ChatMessage)]:
+// Field private terenkapsulasi; seluruh pesan bergantung pada room chat induknya.
 public class ChatMessage implements Serializable {
 
     private final String messageId;
-    private final String roomId;
+    private final String roomId; // [PBO - KOMPOSISI]: Menunjuk ke ChatRoom induk.
     private final String senderId;
     private final String senderName;
     private final String senderRole; // STUDENT, MENTOR, ADMIN

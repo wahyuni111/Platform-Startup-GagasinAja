@@ -10,11 +10,14 @@ import java.util.Set;
  * Subclass User untuk Mentor pendamping dan reviewer naskah esai.
  * Menggunakan Java Collection Set<String> agar tag keahlian tidak duplikat.
  */
+// [PBO - INHERITANCE (extends User)]: Subclass khusus untuk pembimbing esai yang mewarisi sifat dari User.
 public class Mentor extends User {
 
+    // [PBO - COLLECTION (Set<String>) & ENKAPSULASI]: HashSet otomatis mencegah tag keahlian yang sama tersimpan ganda.
     private final Set<String> expertiseTags;
     private String bio;
 
+    // [PBO - CONSTRUCTOR]: Meneruskan data akun dasar ke induk User via 'super(...)'.
     public Mentor(String userId, String fullName, String email, String passwordHash,
                   String phoneWhatsApp, boolean active, Set<String> expertiseTags, String bio) {
         super(userId, fullName, email, passwordHash, phoneWhatsApp, active);
@@ -22,6 +25,7 @@ public class Mentor extends User {
         this.bio = bio;
     }
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Perilaku khusus Mentor untuk method abstrak warisan User.
     @Override
     public String getRoleName() {
         return "MENTOR";

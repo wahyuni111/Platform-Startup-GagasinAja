@@ -12,8 +12,10 @@ import org.apache.catalina.webresources.StandardRoot;
  * Embedded Apache Tomcat Launcher agar aplikasi web Java Servlet + JSP + JDBC
  * dapat langsung dijalankan dari VS Code atau terminal tanpa deploy manual.
  */
+// [PBO - ENTRY POINT & EMBEDDED SERVER]: Class utama tempat 'main()' dijalankan untuk menyalakan Apache Tomcat + DBConnectionManager.
 public class AppLauncher {
 
+    // [PBO - STATIC MAIN METHOD]: Titik awal eksekusi aplikasi Java dari terminal/VS Code tanpa perlu membuat objek AppLauncher.
     public static void main(String[] args) throws Exception {
         int port = 8080;
         if (args.length > 0) {

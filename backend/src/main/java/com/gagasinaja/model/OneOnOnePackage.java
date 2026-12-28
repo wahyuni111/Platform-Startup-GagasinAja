@@ -10,19 +10,24 @@ import java.util.Arrays;
  *                    Pendampingan hingga tahap submission, Penyusunan timeline,
  *                    dan 2x proofreading.
  */
+// [PBO - INHERITANCE (extends ServicePackage)]: Subclass konkret paket One on One (mode Individu atau Tim).
 public class OneOnOnePackage extends ServicePackage {
 
+    // [PBO - STATIC FINAL CONSTANT]: Konstanta harga dan batas kuota mentoring resmi.
     public static final double INDIVIDU_PRICE = 65000.0;
     public static final double TIM_PRICE = 80000.0;
     public static final int MEETING_QUOTA = 3;
     public static final int PROOFREADING_QUOTA = 2;
 
+    // [PBO - ENKAPSULASI (private final)]: Mode keikutsertaan dikunci sejak objek dibuat.
     private final String participationMode; // INDIVIDU atau TIM
 
+    // [PBO - CONSTRUCTOR OVERLOADING 1]: Default ke mode INDIVIDU jika dipanggil tanpa argumen.
     public OneOnOnePackage() {
         this("INDIVIDU");
     }
 
+    // [PBO - CONSTRUCTOR OVERLOADING 2]: Memilih harga berdasarkan parameter INDIVIDU atau TIM.
     public OneOnOnePackage(String participationMode) {
         super(
                 "ONE_ON_ONE",
@@ -48,6 +53,7 @@ public class OneOnOnePackage extends ServicePackage {
     /**
      * Method Overloading: menghitung harga langsung dari mode keikutsertaan.
      */
+    // [PBO - METHOD OVERLOADING]: Nama sama (calculatePrice), beda tipe parameter (String mode vs int quantity di atas).
     public double calculatePrice(String mode) {
         return "TIM".equalsIgnoreCase(mode) ? TIM_PRICE : INDIVIDU_PRICE;
     }

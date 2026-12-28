@@ -20,6 +20,7 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * Servlet Dashboard LMS berbasis peran (Student, Mentor, Admin).
  */
+// [PBO - INHERITANCE (extends BaseServlet) & POLYMORPHISM]: Mengarahkan tampilan dashboard sesuai peran (Admin/Mentor/Student).
 @WebServlet("/dashboard")
 public class DashboardServlet extends BaseServlet {
 
@@ -30,6 +31,7 @@ public class DashboardServlet extends BaseServlet {
     private final MentorshipService mentorshipService = new MentorshipService();
     private final ChatService chatService = new ChatService();
 
+    // [PBO - METHOD OVERRIDING (@Override) & COLLECTION Map]: Mengirim metrik dashboard menggunakan HashMap ke halaman JSP.
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         User user = requireUser(req, resp);

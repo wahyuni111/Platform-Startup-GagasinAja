@@ -9,12 +9,15 @@ import java.security.NoSuchAlgorithmException;
  * Menggunakan modifier final class agar algoritma keamanan tidak dapat di-override subclass,
  * serta static method agar dapat dipanggil langsung tanpa instansiasi.
  */
+// [PBO - FINAL CLASS]: Keyword 'final' sebelum class mencegah class ini diwarisi/di-extends oleh class lain demi keamanan hashing.
 public final class PasswordUtil {
 
+    // [PBO - PRIVATE CONSTRUCTOR]: Mencegah siapapun membuat objek lewat 'new PasswordUtil()' karena semua method-nya sudah static.
     private PasswordUtil() {
         // Mencegah instansiasi utility class
     }
 
+    // [PBO - STATIC METHOD]: Keyword 'static' membuat method ini menempel ke class, bisa langsung dipanggil: PasswordUtil.hashPassword(...)
     public static String hashPassword(String rawPassword) {
         if (rawPassword == null) {
             throw new IllegalArgumentException("Password tidak boleh null");

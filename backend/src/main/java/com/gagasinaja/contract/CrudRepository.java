@@ -10,8 +10,12 @@ import java.util.List;
  * @param <T>  Tipe entitas domain (Model)
  * @param <ID> Tipe primary key entitas
  */
+// [PBO - INTERFACE & GENERICS]: Interface adalah kontrak method tanpa isi (belum ada kodenya).
+// Simbol <T, ID> artinya tipe data fleksibel (Generics) agar bisa dipakai ulang oleh semua kelas DAO.
 public interface CrudRepository<T, ID> {
 
+    // [PBO - ABSTRAKSI KONTRAK CRUD]: Setiap kelas DAO yang memakai 'implements CrudRepository'
+    // wajib menuliskan isi dari ke-5 method Create, Read, Update, Delete di bawah ini.
     void save(T entity) throws DatabaseException;
 
     T findById(ID id) throws DatabaseException;

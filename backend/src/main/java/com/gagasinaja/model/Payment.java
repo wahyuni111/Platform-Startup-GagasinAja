@@ -6,10 +6,12 @@ import java.io.Serializable;
  * Entitas pembayaran yang terikat secara KOMPOSISI dengan Order.
  * Menyimpan nama file foto bukti transfer yang diunggah langsung dari perangkat peserta.
  */
+// [PBO - ENKAPSULASI & RELASI KOMPOSISI (Order -> Payment)]:
+// Menyimpan bukti pembayaran dan status verifikasi yang hanya boleh diubah lewat method bisnis resmi.
 public class Payment implements Serializable {
 
     private final String paymentId;
-    private final String orderId;
+    private final String orderId; // [PBO - KOMPOSISI]: Terikat 1-to-1 pada satu Order.
     private final double amountPaid;
     private String paymentMethod;
     private String proofUrl;
@@ -18,10 +20,12 @@ public class Payment implements Serializable {
     private String verifiedBy;
     private String verifiedAt;
 
+    // [PBO - CONSTRUCTOR OVERLOADING 1]: Dipakai saat Student baru upload foto bukti (status awal otomatis PENDING).
     public Payment(String paymentId, String orderId, double amountPaid, String paymentMethod, String proofImagePath) {
         this(paymentId, orderId, amountPaid, paymentMethod, proofImagePath, proofImagePath, "PENDING", null, null);
     }
 
+    // [PBO - CONSTRUCTOR OVERLOADING 2]: Dipakai saat membaca data pembayaran lengkap dari JDBC.
     public Payment(String paymentId, String orderId, double amountPaid, String paymentMethod,
                    String proofUrl, String proofImagePath, String paymentStatus, String verifiedBy, String verifiedAt) {
         this.paymentId = paymentId;

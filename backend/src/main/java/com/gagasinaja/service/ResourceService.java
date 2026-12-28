@@ -14,6 +14,7 @@ import java.util.List;
 /**
  * Service Pusat Sumber Belajar (Modul & Template) dengan validasi hak akses berbasis paket.
  */
+// [PBO - POLYMORPHISM (LearningResource) & CRUD]: Membuat/mengubah EssayModule atau EssayTemplate lewat referensi induk LearningResource.
 public class ResourceService {
 
     private final ResourceDAO resourceDAO = new ResourceDAO();
@@ -23,6 +24,7 @@ public class ResourceService {
         return resourceDAO.findAll();
     }
 
+    // [PBO - POLYMORPHISM & PAYMENT GATE]: Cek hak akses paket memakai method polimorfik getRoleName().
     public boolean canUserAccess(User user, LearningResource resource) throws DatabaseException {
         if (!resource.isPremiumOnly()) {
             return true;

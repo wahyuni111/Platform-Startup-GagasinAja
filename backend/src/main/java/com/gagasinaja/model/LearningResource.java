@@ -5,8 +5,10 @@ import java.io.Serializable;
 /**
  * Abstract superclass untuk seluruh materi dan template di Pusat Sumber Belajar.
  */
+// [PBO - ABSTRACT CLASS]: Cetakan induk materi belajar di LMS; tidak bisa 'new LearningResource()', harus lewat EssayModule/EssayTemplate.
 public abstract class LearningResource implements Serializable {
 
+    // [PBO - PROTECTED & FINAL]: 'protected' agar field bisa langsung dipakai oleh subclass (EssayModule & EssayTemplate).
     protected final String resourceId;
     protected String title;
     protected String category;
@@ -26,6 +28,7 @@ public abstract class LearningResource implements Serializable {
         this.createdBy = createdBy;
     }
 
+    // [PBO - ABSTRACT METHOD]: Wajib diisi ulang (@Override) oleh setiap subclass sesuai jenis materinya.
     public abstract String getResourceType();
 
     public abstract String getDetailSummary();

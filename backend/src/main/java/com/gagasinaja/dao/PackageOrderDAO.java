@@ -20,8 +20,11 @@ import java.util.Set;
 /**
  * JDBC DAO untuk Order, OrderItem (Multi-Paket), Payment (Foto Bukti Transfer), dan EssayTeam.
  */
+// [PBO - INTERFACE REALIZATION & TRANSAKSI KOMPOSISI JDBC]:
+// Mengelola simpan/baca/hapus Order beserta anak komposisinya (OrderItem & Payment) serta agregasi EssayTeam.
 public class PackageOrderDAO implements CrudRepository<Order, String> {
 
+    // [PBO - DEPENDENCY & TRANSACTION ATOMIC]: Menyimpan Tim (opsional), Order, Item Paket, dan Foto Bukti Bayar dalam 1 transaksi SQL.
     public void saveWithTeamAndPayment(Order order, EssayTeam team, Payment payment) throws DatabaseException {
         Connection conn = null;
         try {

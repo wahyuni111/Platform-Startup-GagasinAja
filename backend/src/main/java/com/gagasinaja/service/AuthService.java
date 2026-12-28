@@ -14,16 +14,19 @@ import java.util.List;
 /**
  * Service autentikasi, registrasi multi-jenjang (Pelajar/Mahasiswa), dan pengelolaan profil.
  */
+// [PBO - SERVICE LAYER & DEPENDENCY]: Menghubungkan Servlet dengan UserDAO dan helper statis (PasswordUtil, ValidationUtil).
 public class AuthService {
 
+    // [PBO - ENKAPSULASI & KOMPOSISI/DEPENDENCY]: DAO disembunyikan private final di dalam Service.
     private final UserDAO userDAO = new UserDAO();
 
+    // [PBO - THROWS CUSTOM EXCEPTION]: Melempar error ValidationException / AuthenticationException bila login gagal.
     public User login(String email, String rawPassword) throws ValidationException, AuthenticationException, DatabaseException {
-        String cleanEmail = ValidationUtil.requireValidEmail(email);
+        String cleanEmail = ValidationUtil.requireValidEmail(email); // [PBO - STATIC HELPER]: Panggil method static ValidationUtil.
         String cleanPassword = ValidationUtil.requireNonBlank(rawPassword, "Password");
 
         User user = userDAO.findByEmail(cleanEmail);
-        if (user == null || !user.verifyPassword(cleanPassword)) {
+        if (user == null || !user.verifyPassword(cleanPassword)) { // [PBO - FINAL METHOD]: Panggil verifyPassword() di User.
             throw new AuthenticationException("Email atau password salah, atau akun sedang nonaktif.");
         }
         return user;

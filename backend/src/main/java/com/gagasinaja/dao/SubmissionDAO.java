@@ -14,8 +14,10 @@ import java.util.List;
 /**
  * JDBC DAO untuk EssaySubmission & EssayReview (Komposisi).
  */
+// [PBO - INTERFACE REALIZATION & JDBC]: Mengimplementasikan kontrak CRUD untuk EssaySubmission beserta daftar EssayReview-nya.
 public class SubmissionDAO implements CrudRepository<EssaySubmission, String> {
 
+    // [PBO - OVERRIDING & DEPENDENCY]: Simpan pengumpulan draf esai memakai koneksi JDBC Singleton.
     @Override
     public void save(EssaySubmission sub) throws DatabaseException {
         String sql = "INSERT INTO essay_submissions (submission_id, student_id, order_id, competition_id, mentor_id, "

@@ -31,6 +31,8 @@ import java.util.List;
  * Service pemesanan multi-paket layanan Gagasin.Aja, validasi foto bukti transfer oleh Admin,
  * serta aktivasi otomatis akses LMS (Kelas, Mentoring, & Room Chat Mentor).
  */
+// [PBO - POLYMORPHISM (List<ServicePackage>), OVERLOAD, SYNCHRONIZED & TRANSAKSI]:
+// Pusat logika checkout multi-paket dan pembukaan Payment Gate LMS secara aman (thread-safe).
 public class OrderService {
 
     private final PackageOrderDAO orderDAO = new PackageOrderDAO();
@@ -38,6 +40,7 @@ public class OrderService {
     private final ChatDAO chatDAO = new ChatDAO();
     private final UserDAO userDAO = new UserDAO();
 
+    // [PBO - COLLECTION & POLYMORPHISM]: 1 List<ServicePackage> menampung 3 subclass paket yang berbeda sekaligus.
     public List<ServicePackage> getCatalogPackages() {
         return Arrays.asList(
                 new ProofreadingPackage(),
@@ -157,6 +160,7 @@ public class OrderService {
      * Synchronized: saat Admin memvalidasi foto pembayaran, hak LMS peserta terbuka penuh,
      * program mentoring terbentuk, dan Room Chat dengan Mentor otomatis dibuka!
      */
+    // [PBO - SYNCHRONIZED]: Mengunci validasi pembayaran Admin agar tidak membuat MentorshipProgram/ChatRoom ganda jika diklik 2x bersamaan.
     public synchronized void verifyOrderPayment(String orderId, String adminId, String decision, String assignedMentorId)
             throws ValidationException, DatabaseException {
         Order order = orderDAO.findById(orderId);

@@ -14,8 +14,10 @@ import java.util.List;
 /**
  * JDBC DAO untuk ChatRoom (Agregasi o-- User) dan ChatMessage (Komposisi *-- ChatMessage).
  */
+// [PBO - INTERFACE REALIZATION & JDBC]: Kontrak CRUD untuk ChatRoom beserta relasi Agregasi anggota & Komposisi pesan.
 public class ChatDAO implements CrudRepository<ChatRoom, String> {
 
+    // [PBO - OVERRIDING & JDBC]: Menyimpan ruang diskusi LMS baru ke tabel chat_rooms.
     @Override
     public void save(ChatRoom room) throws DatabaseException {
         String sql = "INSERT INTO chat_rooms (room_id, room_name, room_type, required_package, student_id, mentor_id, description) "

@@ -29,6 +29,8 @@ import javax.servlet.http.Part;
  * Servlet pemesanan multi-paket (pilih >= 1 paket dengan penjumlahan otomatis),
  * upload foto bukti transfer (MultipartConfig), verifikasi Admin, dan hapus order.
  */
+// [PBO - JAVA SERVLET (@MultipartConfig) & INHERITANCE]:
+// Mewarisi BaseServlet + mendukung upload file gambar foto bukti transfer langsung dari browser.
 @WebServlet("/orders")
 @MultipartConfig(
         fileSizeThreshold = 1024 * 1024,
@@ -40,6 +42,7 @@ public class PackageOrderServlet extends BaseServlet {
     private final OrderService orderService = new OrderService();
     private final AuthService authService = new AuthService();
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Tampilkan katalog paket dan riwayat order sesuai peran User.
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         User user = requireUser(req, resp);

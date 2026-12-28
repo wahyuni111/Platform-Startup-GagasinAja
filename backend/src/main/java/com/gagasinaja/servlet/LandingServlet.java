@@ -13,12 +13,14 @@ import javax.servlet.http.HttpServletResponse;
  * Servlet halaman utama publik (@gagasin.aja) berisi animasi, katalog 3 paket poster,
  * kalkulator proofreading interaktif, dan cuplikan lomba terbaru.
  */
+// [PBO - JAVA SERVLET & INHERITANCE (extends BaseServlet)]: Menangani rute publik tanpa login (/home & /landing).
 @WebServlet(urlPatterns = {"/home", "/landing"})
 public class LandingServlet extends BaseServlet {
 
     private final OrderService orderService = new OrderService();
     private final CompetitionService competitionService = new CompetitionService();
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Menimpa doGet() milik HttpServlet untuk menangani request HTTP GET halaman depan.
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         try {

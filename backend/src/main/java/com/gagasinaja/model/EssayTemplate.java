@@ -3,8 +3,10 @@ package com.gagasinaja.model;
 /**
  * Subclass LearningResource untuk berkas template kerangka esai siap unduh.
  */
+// [PBO - INHERITANCE (extends LearningResource)]: Subclass khusus berkas template esai.
 public class EssayTemplate extends LearningResource {
 
+    // [PBO - ENKAPSULASI (private)]: Atribut unik milik EssayTemplate (format DOCX/PDF & gaya esai).
     private String formatType;
     private String essayStyle;
 
@@ -16,6 +18,7 @@ public class EssayTemplate extends LearningResource {
         this.essayStyle = (essayStyle == null || essayStyle.isEmpty()) ? "Ilmiah Nasional" : essayStyle;
     }
 
+    // [PBO - METHOD OVERRIDING (@Override)]: Perilaku polimorfik saat tampil di daftar Sumber Belajar.
     @Override
     public String getResourceType() {
         return "TEMPLATE";

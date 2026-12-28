@@ -6,9 +6,10 @@ import java.time.LocalDate;
 /**
  * Entitas katalog kompetisi esai ilmiah (Pelajar & Mahasiswa, Nasional & Internasional).
  */
+// [PBO - ENKAPSULASI & ACCESS MODIFIER private]: Semua data katalog lomba disembunyikan sebagai field private.
 public class Competition implements Serializable {
 
-    private final String competitionId;
+    private final String competitionId; // [PBO - FINAL]: ID lomba tidak berubah setelah dibuat.
     private String title;
     private String organizer;
     private String theme;
@@ -18,8 +19,9 @@ public class Competition implements Serializable {
     private LocalDate deadline;
     private String officialUrl;
     private String description;
-    private String createdBy;
+    private String createdBy; // [PBO - RELASI ASOSIASI]: Terhubung ke ID Admin pembuat data lomba.
 
+    // [PBO - CONSTRUCTOR]: Menerima seluruh data lomba saat objek pertama kali dibuat.
     public Competition(String competitionId, String title, String organizer, String theme,
                        String targetLevel, String scopeLevel, double fee, LocalDate deadline,
                        String officialUrl, String description, String createdBy) {
