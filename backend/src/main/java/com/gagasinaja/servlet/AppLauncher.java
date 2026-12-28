@@ -34,7 +34,7 @@ public class AppLauncher {
         Tomcat tomcat = new Tomcat();
         tomcat.setPort(port);
         tomcat.setBaseDir(new File("build/tomcat").getAbsolutePath());
-        tomcat.getConnector();
+        tomcat.getConnector().setProperty("useSendfile", "false");
 
         StandardContext ctx = (StandardContext) tomcat.addWebapp("", frontendDir.getAbsolutePath());
         WebResourceRoot resources = new StandardRoot(ctx);

@@ -10,53 +10,77 @@
 %>
 
 <div class="container">
-    <div class="card reveal" style="background:linear-gradient(135deg, var(--teal-poster), #095d56); color:#fff; margin-bottom:1.5rem;">
-        <span class="badge" style="background:var(--yellow-poster); color:var(--navy-poster);">DASHBOARD MENTOR GAGASIN LMS</span>
-        <h2 style="margin:0.5rem 0 0.25rem;">Selamat Bertugas, <%= CurrencyUtil.escapeHtml(mentor.getFullName()) %>!</h2>
-        <p style="opacity:0.9;">Keahlian: <%= CurrencyUtil.escapeHtml(mentor.getExpertiseCsv()) %></p>
-    </div>
+    <section class="workspace-banner workspace-banner-teal dark-surface">
+        <div>
+            <span class="footer-slogan">MENTOR GAGASIN LMS</span>
+            <h1>Selamat Bertugas, <%= CurrencyUtil.escapeHtml(mentor.getFullName()) %></h1>
+            <p>Bidang keahlian: <%= CurrencyUtil.escapeHtml(mentor.getExpertiseCsv()) %></p>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <a href="<%= ctx %>/submissions" class="btn btn-yellow">Buka Antrean Review</a>
+            <a href="<%= ctx %>/chat" class="btn btn-navy">Room Chat Bimbingan</a>
+        </div>
+    </section>
 
-    <div class="grid-3" style="margin-bottom:1.5rem;">
-        <div class="card">
-            <small style="color:var(--text-muted);">Antrean Draf &amp; Proofreading</small>
-            <h2 style="color:var(--blue-poster);"><%= metrics.get("queueCount") %></h2>
-            <a href="<%= ctx %>/submissions" class="btn btn-primary btn-sm" style="margin-top:0.5rem;">Buka Ruang Review</a>
+    <section class="metric-strip" aria-label="Ringkasan Tugas Mentor">
+        <div class="metric-tile">
+            <span class="metric-label">Antrean Draf &amp; Proofreading</span>
+            <div class="metric-value" style="color:var(--cobalt);"><%= metrics.get("queueCount") %></div>
+            <a href="<%= ctx %>/submissions" class="btn btn-outline btn-sm" style="align-self:flex-start;">Buka Ruang Review</a>
         </div>
-        <div class="card">
-            <small style="color:var(--text-muted);">Program Mentoring Aktif</small>
-            <h2 style="color:var(--teal-poster);"><%= metrics.get("programCount") %></h2>
-            <a href="<%= ctx %>/mentorship" class="btn btn-teal btn-sm" style="margin-top:0.5rem;">Kelola Sesi &amp; Timeline</a>
+        <div class="metric-tile">
+            <span class="metric-label">Program Mentoring Aktif</span>
+            <div class="metric-value" style="color:var(--teal-hover);"><%= metrics.get("programCount") %></div>
+            <a href="<%= ctx %>/mentorship" class="btn btn-outline btn-sm" style="align-self:flex-start;">Kelola Sesi &amp; Timeline</a>
         </div>
-        <div class="card">
-            <small style="color:var(--text-muted);">Room Chat Bimbingan</small>
-            <h2 style="color:#b45309;"><%= metrics.get("roomCount") %></h2>
-            <a href="<%= ctx %>/chat" class="btn btn-yellow btn-sm" style="margin-top:0.5rem;">Buka Room Chat LMS</a>
+        <div class="metric-tile">
+            <span class="metric-label">Room Chat Bimbingan</span>
+            <div class="metric-value"><%= metrics.get("roomCount") %></div>
+            <a href="<%= ctx %>/chat" class="btn btn-outline btn-sm" style="align-self:flex-start;">Buka Room Chat</a>
         </div>
-    </div>
+    </section>
 
-    <div class="card reveal">
-        <h3 style="color:var(--navy-poster); margin-bottom:0.85rem;">Antrean Naskah Terbaru</h3>
+    <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+            <h2 style="font-size:1.25rem;">Antrean Naskah Peserta Terbaru</h2>
+            <a href="<%= ctx %>/submissions" class="btn btn-sm btn-primary">Lihat Semua Naskah</a>
+        </div>
+
         <% if (submissions == null || submissions.isEmpty()) { %>
-            <p style="color:var(--text-muted);">Belum ada naskah masuk saat ini.</p>
+            <div class="empty-state">
+                <h3>Belum Ada Naskah Masuk</h3>
+                <p>Naskah esai dari peserta yang ditugaskan kepadamu akan muncul di daftar ini.</p>
+            </div>
         <% } else { %>
             <div class="table-wrap">
                 <table class="data-table">
-                    <thead><tr><th>Judul Naskah</th><th>Peserta</th><th>Tipe</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Judul Naskah</th>
+                            <th>Peserta</th>
+                            <th>Jenis Layanan</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
                     <tbody>
                     <% for (EssaySubmission s : submissions) { %>
                         <tr>
-                            <td><strong><%= CurrencyUtil.escapeHtml(s.getTitle()) %></strong> (<%= s.getPageCount() %> hal)</td>
+                            <td>
+                                <strong><%= CurrencyUtil.escapeHtml(s.getTitle()) %></strong>
+                                <div style="font-size:0.8rem; color:var(--text-muted);"><%= s.getPageCount() %> halaman</div>
+                            </td>
                             <td><%= CurrencyUtil.escapeHtml(s.getStudentName()) %></td>
-                            <td><%= s.getSubmissionType() %></td>
+                            <td><span class="badge badge-teal"><%= s.getSubmissionType() %></span></td>
                             <td><span class="badge badge-blue"><%= s.getStatus() %></span></td>
-                            <td><a href="<%= ctx %>/submissions" class="btn btn-sm btn-primary">Review Sekarang</a></td>
+                            <td><a href="<%= ctx %>/submissions" class="btn btn-sm btn-primary">Review Naskah</a></td>
                         </tr>
                     <% } %>
                     </tbody>
                 </table>
             </div>
         <% } %>
-    </div>
+    </section>
 </div>
 
 <%@ include file="partials/footer.jspf" %>

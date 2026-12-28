@@ -1,0 +1,36 @@
+# AI Coding Agents & Skills
+.agent/
+.agents/
+AGENTS.md
+skills-lock.json
+
+# Antigravity / Gemini
+.antigravity/
+.gemini/
+GEMINI.md
+
+# Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+
+# Windsurf
+.windsurf/
+.windsurfrules
+
+# OpenAI Codex / OpenCode / Other AI Agents
+.codex/
+.opencode/
+.cline/
+.clinerules
+.roo/
+.roorules
+.kiro/
+.trae/
+.aider*
+.mcp.json

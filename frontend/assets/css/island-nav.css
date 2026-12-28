@@ -1,0 +1,309 @@
+/* ==========================================================================
+   PUBLIC DYNAMIC ISLAND NAVBAR (FLOATING MORPHING CAPSULE)
+   Active on /home, /login, /register, and unauthenticated /competitions.
+   ========================================================================== */
+.island-header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 130;
+    padding: 0 1.25rem;
+    pointer-events: none;
+}
+
+.island-shell {
+    pointer-events: auto;
+    max-width: 1160px;
+    margin: 0 auto;
+    background: rgba(11, 35, 88, 0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 0.72rem 0.9rem 0.72rem 1.1rem;
+    box-shadow: 0 14px 36px rgba(7, 25, 64, 0.22), 0 3px 10px rgba(7, 25, 64, 0.14);
+    transition: max-width var(--dur-med) var(--ease-out),
+                padding var(--dur-med) var(--ease-out),
+                border-radius var(--dur-med) var(--ease-out),
+                box-shadow var(--dur-med) var(--ease-out),
+                background-color var(--dur-med) var(--ease-out);
+}
+
+.island-header.is-scrolled .island-shell {
+    max-width: 980px;
+    padding: 0.55rem 0.75rem 0.55rem 0.9rem;
+    background: rgba(7, 25, 64, 0.97);
+    box-shadow: 0 18px 42px rgba(7, 25, 64, 0.3), 0 3px 10px rgba(7, 25, 64, 0.18);
+}
+
+.island-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.island-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    color: #ffffff;
+    flex-shrink: 0;
+    padding-right: 0.35rem;
+}
+
+.island-brand:hover {
+    color: #ffffff;
+}
+
+.island-brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.island-brand-mark svg {
+    width: 26px;
+    height: 26px;
+}
+
+.island-brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.28rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.island-brand-sub {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-top: 2px;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.island-header.is-scrolled .island-brand-sub {
+    display: none;
+}
+
+.island-links {
+    display: flex;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.island-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.island-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.island-link.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.island-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.island-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.6rem 1.3rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+    transition: background-color var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+}
+
+.island-btn:active {
+    transform: scale(0.97);
+}
+
+.island-btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.island-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.island-btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.island-btn-gold:hover {
+    background: var(--gold-hover);
+    color: var(--navy);
+}
+
+.island-btn-danger {
+    background: rgba(252, 165, 165, 0.14);
+    border-color: rgba(252, 165, 165, 0.35);
+    color: #fca5a5;
+}
+
+.island-btn-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+.island-shell :focus-visible {
+    outline: 2.5px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Mobile Dynamic Island Trigger & Expanded Capsule Drawer */
+.island-mobile-trigger {
+    display: none;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.island-mobile-trigger:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.island-mobile-panel {
+    display: none;
+    padding: 0.85rem 0.35rem 0.45rem;
+    margin-top: 0.55rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.island-shell.island-open {
+    border-radius: 26px;
+    padding: 0.6rem 0.75rem 0.75rem;
+}
+
+.island-shell.island-open .island-mobile-panel {
+    display: block;
+}
+
+.island-mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.island-mobile-links .island-link {
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.94rem;
+    border-radius: var(--radius-md);
+}
+
+.island-mobile-actions {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.island-mobile-actions .island-btn {
+    min-height: 44px;
+    width: 100%;
+    font-size: 0.92rem;
+}
+
+/* Give hero and public pages breathing room beneath fixed floating island */
+.island-header + main .hero-editorial {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: clamp(6.75rem, 12vh, 8.5rem);
+}
+
+.island-header + main > :first-child:not(.hero-editorial) {
+    padding-top: 7.25rem;
+}
+
+.island-header + main > .flash-container {
+    padding-top: 6.75rem;
+}
+
+.island-header + main > .flash-container + .hero-editorial {
+    padding-top: clamp(2rem, 4vh, 3.25rem);
+}
+
+.island-header + main > .flash-container + :not(.hero-editorial) {
+    padding-top: 1.5rem;
+}
+
+@media (max-width: 920px) {
+    .island-header {
+        top: 12px;
+        padding: 0 0.85rem;
+    }
+
+    .island-shell {
+        padding: 0.58rem 0.72rem 0.58rem 0.85rem;
+    }
+
+    .island-brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    .island-brand-name {
+        font-size: 1.14rem;
+    }
+
+    .island-links,
+    .island-actions {
+        display: none;
+    }
+
+    .island-mobile-trigger {
+        display: inline-flex;
+    }
+}

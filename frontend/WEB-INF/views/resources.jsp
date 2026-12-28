@@ -8,36 +8,40 @@
 %>
 
 <div class="container">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+    <div class="page-header">
         <div>
-            <span class="badge badge-teal">LEARNING RESOURCES (ABSTRACT &amp; INHERITANCE)</span>
-            <h2 style="color:var(--blue-dark); margin-top:0.35rem;">Pusat Sumber Belajar &amp; Template Esai</h2>
+            <h1>Kelas, Modul &amp; Template Esai</h1>
+            <p class="page-lead">Akses modul penulisan ilmiah dan template struktur esai dari tim mentor Gagasin.Aja.</p>
         </div>
         <% if (canManage) { %>
-            <button type="button" class="btn btn-primary" onclick="openModal('modalAddRes')">+ Tambah Materi / Template</button>
+            <button type="button" class="btn btn-primary" onclick="openModal('modalAddRes')">Tambah Materi / Template</button>
         <% } %>
     </div>
 
+    <% if (resources != null && !resources.isEmpty()) { %>
     <div class="grid-2">
-        <% if (resources != null && !resources.isEmpty()) {
-               for (LearningResource r : resources) {
-                   boolean unlocked = accessMap != null && Boolean.TRUE.equals(accessMap.get(r.getResourceId())); %>
-            <div class="card card-hover reveal">
-                <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem;">
-                    <span class="badge <%= "MODULE".equals(r.getResourceType()) ? "badge-blue" : "badge-gold" %>"><%= r.getResourceType() %></span>
-                    <span class="badge <%= r.isPremiumOnly() ? "badge-red" : "badge-green" %>">
-                        <%= r.isPremiumOnly() ? "Khusus Peserta Kelas" : "Gratis Semua Akun" %>
-                    </span>
+        <% for (LearningResource r : resources) {
+               boolean unlocked = accessMap != null && Boolean.TRUE.equals(accessMap.get(r.getResourceId())); %>
+            <article class="card card-hover" style="display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+                <div>
+                    <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+                        <span class="badge <%= "MODULE".equals(r.getResourceType()) ? "badge-blue" : "badge-yellow" %>"><%= "MODULE".equals(r.getResourceType()) ? "Modul Materi" : "Template Esai" %></span>
+                        <span class="badge <%= r.isPremiumOnly() ? "badge-red" : "badge-green" %>">
+                            <%= r.isPremiumOnly() ? "Peserta Kelas" : "Akses Gratis" %>
+                        </span>
+                    </div>
+                    <h2 style="font-size:1.2rem; margin-bottom:0.25rem;"><%= CurrencyUtil.escapeHtml(r.getTitle()) %></h2>
+                    <div style="font-size:0.84rem; font-weight:700; color:var(--teal-hover);">
+                        <%= CurrencyUtil.escapeHtml(r.getDetailSummary()) %> &middot; <%= CurrencyUtil.escapeHtml(r.getCategory()) %>
+                    </div>
+                    <p style="font-size:0.9rem; color:var(--text-muted); margin-top:0.6rem;"><%= CurrencyUtil.escapeHtml(r.getDescription()) %></p>
                 </div>
-                <h3 style="color:var(--blue-dark);"><%= CurrencyUtil.escapeHtml(r.getTitle()) %></h3>
-                <small style="color:var(--teal); font-weight:700;"><%= CurrencyUtil.escapeHtml(r.getDetailSummary()) %> • <%= CurrencyUtil.escapeHtml(r.getCategory()) %></small>
-                <p style="font-size:0.9rem; color:var(--text-muted); margin:0.65rem 0 1rem;"><%= CurrencyUtil.escapeHtml(r.getDescription()) %></p>
 
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
                     <% if (unlocked) { %>
-                        <a href="<%= CurrencyUtil.escapeHtml(r.getFileUrl()) %>" target="_blank" class="btn btn-sm btn-primary">Buka / Unduh Berkas</a>
+                        <a href="<%= CurrencyUtil.escapeHtml(r.getFileUrl()) %>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Buka / Unduh Berkas</a>
                     <% } else { %>
-                        <a href="<%= ctx %>/orders?pkgs=REGULER_BATCH" class="btn btn-sm btn-yellow">Terkunci — Ikut Kelas Reguler / One on One</a>
+                        <a href="<%= ctx %>/orders?pkgs=REGULER_BATCH" class="btn btn-sm btn-yellow">Terkunci: Ikut Kelas Reguler / One on One</a>
                     <% } %>
 
                     <% if (canManage) { %>
@@ -49,59 +53,79 @@
                         </form>
                     <% } %>
                 </div>
-            </div>
+            </article>
 
             <% if (canManage) { %>
-            <div id="editRes-<%= r.getResourceId() %>" class="modal-backdrop">
+            <div id="editRes-<%= r.getResourceId() %>" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="editResTitle-<%= r.getResourceId() %>">
                 <div class="modal-box">
-                    <h3 style="margin-bottom:0.8rem;">Update Sumber Belajar</h3>
+                    <div class="modal-header">
+                        <h3 id="editResTitle-<%= r.getResourceId() %>">Perbarui Sumber Belajar</h3>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('editRes-<%= r.getResourceId() %>')">Tutup</button>
+                    </div>
                     <form method="post" action="<%= ctx %>/resources">
                         <input type="hidden" name="action" value="update">
                         <input type="hidden" name="resourceId" value="<%= r.getResourceId() %>">
-                        <div class="form-group"><label>Judul</label><input type="text" name="title" class="form-control" value="<%= CurrencyUtil.escapeHtml(r.getTitle()) %>" required></div>
-                        <div class="form-group"><label>Kategori</label><input type="text" name="category" class="form-control" value="<%= CurrencyUtil.escapeHtml(r.getCategory()) %>" required></div>
-                        <div class="form-group"><label>Tautan Berkas</label><input type="text" name="fileUrl" class="form-control" value="<%= CurrencyUtil.escapeHtml(r.getFileUrl()) %>" required></div>
-                        <div class="form-group"><label>Deskripsi</label><textarea name="description" class="form-control" rows="2"><%= CurrencyUtil.escapeHtml(r.getDescription()) %></textarea></div>
+                        <div class="form-group"><label for="erTitle-<%= r.getResourceId() %>">Judul</label><input id="erTitle-<%= r.getResourceId() %>" type="text" name="title" class="form-control" value="<%= CurrencyUtil.escapeHtml(r.getTitle()) %>" required></div>
+                        <div class="form-group"><label for="erCat-<%= r.getResourceId() %>">Kategori</label><input id="erCat-<%= r.getResourceId() %>" type="text" name="category" class="form-control" value="<%= CurrencyUtil.escapeHtml(r.getCategory()) %>" required></div>
+                        <div class="form-group"><label for="erUrl-<%= r.getResourceId() %>">Tautan Berkas</label><input id="erUrl-<%= r.getResourceId() %>" type="url" name="fileUrl" class="form-control" value="<%= CurrencyUtil.escapeHtml(r.getFileUrl()) %>" required></div>
+                        <div class="form-group"><label for="erDesc-<%= r.getResourceId() %>">Deskripsi</label><textarea id="erDesc-<%= r.getResourceId() %>" name="description" class="form-control" rows="2"><%= CurrencyUtil.escapeHtml(r.getDescription()) %></textarea></div>
                         <div class="form-group">
-                            <label><input type="checkbox" name="premiumOnly" <%= r.isPremiumOnly() ? "checked" : "" %>> Khusus peserta berbayar (Kelas Reguler / One on One)</label>
+                            <label style="display:flex; align-items:center; gap:0.5rem;">
+                                <input type="checkbox" name="premiumOnly" <%= r.isPremiumOnly() ? "checked" : "" %> style="width:18px; height:18px; accent-color:var(--cobalt);">
+                                <span>Khusus peserta berbayar (Kelas Reguler / One on One)</span>
+                            </label>
                         </div>
-                        <div style="display:flex; gap:0.5rem; justify-content:end;">
+                        <div class="modal-actions">
                             <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('editRes-<%= r.getResourceId() %>')">Batal</button>
-                            <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+                            <button type="submit" class="btn btn-primary btn-sm">Simpan Perubahan</button>
                         </div>
                     </form>
                 </div>
             </div>
             <% } %>
-        <%   }
-           } %>
+        <% } %>
     </div>
+    <% } else { %>
+        <section class="empty-state">
+            <h3>Belum Ada Materi Tersedia</h3>
+            <p>Modul pembelajaran dan template esai akan ditampilkan di sini setelah ditambahkan oleh mentor atau admin.</p>
+        </section>
+    <% } %>
 </div>
 
 <% if (canManage) { %>
-<div id="modalAddRes" class="modal-backdrop">
+<div id="modalAddRes" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="addResTitle">
     <div class="modal-box">
-        <h3 style="margin-bottom:0.8rem;">Tambah Modul / Template</h3>
+        <div class="modal-header">
+            <h3 id="addResTitle">Tambah Modul atau Template</h3>
+            <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('modalAddRes')">Tutup</button>
+        </div>
         <form method="post" action="<%= ctx %>/resources">
             <input type="hidden" name="action" value="create">
-            <div class="form-group"><label>Jenis</label>
-                <select name="resourceType" class="form-control">
-                    <option value="MODULE">Modul Materi (EssayModule)</option>
-                    <option value="TEMPLATE">Template Esai (EssayTemplate)</option>
+            <div class="form-group">
+                <label for="arType">Jenis Sumber Belajar</label>
+                <select id="arType" name="resourceType" class="form-control">
+                    <option value="MODULE">Modul Materi</option>
+                    <option value="TEMPLATE">Template Esai</option>
                 </select>
             </div>
-            <div class="form-group"><label>Judul</label><input type="text" name="title" class="form-control" required></div>
-            <div class="form-group"><label>Kategori</label><input type="text" name="category" class="form-control" value="Penulisan Ilmiah" required></div>
-            <div class="form-group"><label>Tautan Berkas (Drive / Docs / PDF)</label><input type="text" name="fileUrl" class="form-control" value="https://" required></div>
-            <div class="grid-2" style="gap:0.7rem;">
-                <div class="form-group"><label>Urutan Modul / Format</label><input type="number" name="moduleOrder" class="form-control" value="3"></div>
-                <div class="form-group"><label>Durasi (Menit)</label><input type="number" name="durationMinutes" class="form-control" value="30"></div>
+            <div class="form-group"><label for="arTitle">Judul</label><input id="arTitle" type="text" name="title" class="form-control" required></div>
+            <div class="form-group"><label for="arCat">Kategori</label><input id="arCat" type="text" name="category" class="form-control" value="Penulisan Ilmiah" required></div>
+            <div class="form-group"><label for="arUrl">Tautan Berkas (Drive / Docs / PDF)</label><input id="arUrl" type="url" name="fileUrl" class="form-control" placeholder="https://" required></div>
+            <div class="form-inline-row">
+                <div class="form-group"><label for="arOrder">Urutan Modul</label><input id="arOrder" type="number" name="moduleOrder" inputmode="numeric" class="form-control" value="3"></div>
+                <div class="form-group"><label for="arDur">Durasi (Menit)</label><input id="arDur" type="number" name="durationMinutes" inputmode="numeric" class="form-control" value="30"></div>
             </div>
             <input type="hidden" name="formatType" value="DOCX">
             <input type="hidden" name="essayStyle" value="Ilmiah Nasional">
-            <div class="form-group"><label>Deskripsi</label><textarea name="description" class="form-control" rows="2"></textarea></div>
-            <div class="form-group"><label><input type="checkbox" name="premiumOnly"> Khusus peserta Kelas Reguler / One on One</label></div>
-            <div style="display:flex; gap:0.5rem; justify-content:end;">
+            <div class="form-group"><label for="arDesc">Deskripsi</label><textarea id="arDesc" name="description" class="form-control" rows="2"></textarea></div>
+            <div class="form-group">
+                <label style="display:flex; align-items:center; gap:0.5rem;">
+                    <input type="checkbox" name="premiumOnly" style="width:18px; height:18px; accent-color:var(--cobalt);">
+                    <span>Khusus peserta Kelas Reguler / One on One</span>
+                </label>
+            </div>
+            <div class="modal-actions">
                 <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('modalAddRes')">Batal</button>
                 <button type="submit" class="btn btn-primary btn-sm">Tambahkan</button>
             </div>

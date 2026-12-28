@@ -1,26 +1,105 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Scroll Reveal Animation
-    const reveals = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-        const obs = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (e.isIntersecting) {
-                    e.target.classList.add("visible");
-                    obs.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.08 });
-        reveals.forEach((el) => obs.observe(el));
-    } else {
-        reveals.forEach((el) => el.classList.add("visible"));
+    // 1. Public Dynamic Island Navbar (Scroll morph + Mobile expand/Escape)
+    const islandHeader = document.getElementById("islandHeader");
+    const islandShell = document.getElementById("islandShell");
+    const mobileMenuBtn = document.getElementById("mobileNavToggle");
+    const mobileMenuPanel = document.getElementById("mobileNavDrawer");
+
+    if (islandHeader) {
+        function syncIslandScroll() {
+            islandHeader.classList.toggle("is-scrolled", window.scrollY > 44);
+        }
+        syncIslandScroll();
+        window.addEventListener("scroll", syncIslandScroll, { passive: true });
     }
 
-    // 2. Kalkulator Harga Proofreading + Multi-Paket Penjumlahan (Landing & Checkout)
+    if (mobileMenuBtn && islandShell) {
+        function setIslandMenu(open) {
+            islandShell.classList.toggle("island-open", open);
+            mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            if (!open) mobileMenuBtn.focus();
+        }
+        mobileMenuBtn.addEventListener("click", () => {
+            setIslandMenu(!islandShell.classList.contains("island-open"));
+        });
+        if (mobileMenuPanel) {
+            mobileMenuPanel.querySelectorAll("a[href^='#'], a[href*='#']").forEach((lnk) => {
+                lnk.addEventListener("click", () => setIslandMenu(false));
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && islandShell.classList.contains("island-open")) {
+                setIslandMenu(false);
+            }
+        });
+        document.addEventListener("click", (e) => {
+            if (islandShell.classList.contains("island-open") && !islandShell.contains(e.target)) {
+                islandShell.classList.remove("island-open");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
+    // 1b. Authenticated LMS Sidebar (Desktop Collapse + Mobile Slide-over Sheet)
+    const appShell = document.getElementById("appShell");
+    const appSidebar = document.getElementById("appSidebar");
+    const collapseBtn = document.getElementById("sidebarCollapseBtn");
+    const mobileSidebarBtn = document.getElementById("sidebarMobileTrigger");
+    const mobileSidebarClose = document.getElementById("sidebarMobileClose");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+    if (appShell && collapseBtn) {
+        try {
+            if (localStorage.getItem("gagasin_sidebar_collapsed") === "1") {
+                appShell.classList.add("sidebar-collapsed");
+                collapseBtn.setAttribute("aria-expanded", "false");
+            }
+        } catch (ignored) {}
+
+        collapseBtn.addEventListener("click", () => {
+            const collapsed = appShell.classList.toggle("sidebar-collapsed");
+            collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+            try {
+                localStorage.setItem("gagasin_sidebar_collapsed", collapsed ? "1" : "0");
+            } catch (ignored) {}
+        });
+    }
+
+    if (appSidebar && mobileSidebarBtn) {
+        function setMobileSidebar(open) {
+            appSidebar.classList.toggle("mobile-open", open);
+            if (sidebarBackdrop) sidebarBackdrop.classList.toggle("open", open);
+            mobileSidebarBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            if (open) {
+                const firstLink = appSidebar.querySelector("a, button");
+                if (firstLink) firstLink.focus();
+            } else {
+                mobileSidebarBtn.focus();
+            }
+        }
+
+        mobileSidebarBtn.addEventListener("click", () => {
+            setMobileSidebar(!appSidebar.classList.contains("mobile-open"));
+        });
+        if (mobileSidebarClose) {
+            mobileSidebarClose.addEventListener("click", () => setMobileSidebar(false));
+        }
+        if (sidebarBackdrop) {
+            sidebarBackdrop.addEventListener("click", () => setMobileSidebar(false));
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && appSidebar.classList.contains("mobile-open")) {
+                setMobileSidebar(false);
+            }
+        });
+    }
+
+    // 2. Kalkulator Harga Proofreading + Multi-Paket Penjumlahan (Landing & Orders)
     function calcProofreading(pages) {
         const p = Math.max(1, parseInt(pages || "1", 10));
         if (p <= 7) return { total: 20000, tierIdx: 0, label: "Maksimal 7 halaman" };
-        if (p <= 12) return { total: 35000, tierIdx: 1, label: "8 - 12 halaman" };
-        if (p <= 15) return { total: 40000, tierIdx: 2, label: "13 - 15 halaman" };
+        if (p <= 12) return { total: 35000, tierIdx: 1, label: "8 sampai 12 halaman" };
+        if (p <= 15) return { total: 40000, tierIdx: 2, label: "13 sampai 15 halaman" };
         const extra = p - 15;
         return {
             total: 40000 + extra * 1000,
@@ -47,20 +126,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (proofSlider) proofSlider.value = Math.min(40, pages);
         if (proofPriceEl) proofPriceEl.textContent = "Rp" + proofData.total.toLocaleString("id-ID");
-        if (proofTierNote) proofTierNote.textContent = proofData.label + " • 1x Revisi";
+        if (proofTierNote) proofTierNote.textContent = proofData.label + " (1x Revisi)";
 
         document.querySelectorAll(".tier-row").forEach((r, idx) => {
             r.classList.toggle("active-tier", idx === proofData.tierIdx);
         });
 
-        // Hitung total semua paket yang dicentang
         const pkgCheckboxes = document.querySelectorAll("input[name='selectedPackages']");
         let totalSum = 0;
-        let selectedList = [];
-        let chosenLabels = [];
+        const selectedList = [];
+        const chosenLabels = [];
 
         pkgCheckboxes.forEach((cb) => {
-            const card = cb.closest(".pkg-poster-card");
+            const card = cb.closest(".pkg-poster-card, .checkout-pkg-option");
             if (card) card.classList.toggle("selected", cb.checked);
 
             if (cb.checked) {
@@ -72,14 +150,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     totalSum += 20000;
                     chosenLabels.push("Kelas Reguler");
                 } else if (cb.value === "ONE_ON_ONE") {
-                    const p = (currentOneOnOneMode === "TIM") ? 80000 : 65000;
+                    const p = currentOneOnOneMode === "TIM" ? 80000 : 65000;
                     totalSum += p;
                     chosenLabels.push("One on One " + currentOneOnOneMode);
                 }
             }
         });
 
-        // Terapkan promo
         const promoVal = promoInput ? promoInput.value.trim().toUpperCase() : "";
         if (totalSum > 0) {
             if (promoVal === "PEJUANG10") totalSum = Math.round(totalSum * 0.9);
@@ -94,14 +171,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (totalEl) {
             totalEl.textContent = "Rp" + totalSum.toLocaleString("id-ID");
-            totalEl.classList.remove("pop-anim");
-            void totalEl.offsetWidth;
-            totalEl.classList.add("pop-anim");
         }
         if (listEl) {
             listEl.textContent = chosenLabels.length > 0
                 ? chosenLabels.join(" + ")
-                : "Belum ada paket dipilih — centang minimal 1 paket di atas";
+                : "Belum ada paket dipilih. Centang minimal 1 paket di atas.";
         }
         if (proceedBtn) {
             const base = proceedBtn.getAttribute("data-base-href") || "orders";
@@ -141,6 +215,7 @@ document.addEventListener("DOMContentLoaded", () => {
             modeButtons.forEach((b) => {
                 b.classList.remove("btn-primary", "btn-teal");
                 b.classList.add("btn-outline");
+                b.setAttribute("aria-pressed", "false");
             });
             const mode = btn.getAttribute("data-oneonone-mode");
             currentOneOnOneMode = mode;
@@ -149,6 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             btn.classList.remove("btn-outline");
             btn.classList.add(mode === "TIM" ? "btn-teal" : "btn-primary");
+            btn.setAttribute("aria-pressed", "true");
             if (oneOnOnePriceEl) {
                 oneOnOnePriceEl.textContent = mode === "TIM" ? "Rp80.000" : "Rp65.000";
             }
@@ -199,14 +275,47 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 5. Auto-tutup flash alert
+    // 5. Accessible Modal Escape + Backdrop Close
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            const openModalEl = document.querySelector(".modal-backdrop.open");
+            if (openModalEl) {
+                closeModal(openModalEl.id);
+            }
+        }
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) {
+                closeModal(backdrop.id);
+            }
+        });
+    });
+
+    // 6. Toggle Tampilkan / Sembunyikan Password pada Halaman Autentikasi
+    document.querySelectorAll("[data-password-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-password-toggle");
+            const input = targetId ? document.getElementById(targetId) : null;
+            if (!input) return;
+            const reveal = input.type === "password";
+            input.type = reveal ? "text" : "password";
+            btn.setAttribute("aria-pressed", reveal ? "true" : "false");
+            btn.setAttribute("aria-label", reveal ? "Sembunyikan password" : "Tampilkan password");
+        });
+    });
+
+    // 7. Auto-tutup flash alert
     setTimeout(() => {
         document.querySelectorAll(".alert[data-autoclose='true']").forEach((a) => {
             a.style.opacity = "0";
-            setTimeout(() => a.remove(), 350);
+            setTimeout(() => a.remove(), 250);
         });
     }, 6500);
 });
+
+let lastModalTrigger = null;
 
 function fillDemoAccount(email, pass) {
     const emailEl = document.getElementById("loginEmail");
@@ -214,17 +323,29 @@ function fillDemoAccount(email, pass) {
     if (emailEl && passEl) {
         emailEl.value = email;
         passEl.value = pass;
+        emailEl.focus();
     }
 }
 
 function openModal(id) {
     const el = document.getElementById(id);
-    if (el) el.classList.add("open");
+    if (!el) return;
+    lastModalTrigger = document.activeElement;
+    el.classList.add("open");
+    el.setAttribute("aria-hidden", "false");
+    const firstFocusable = el.querySelector("button, [href], input:not([type='hidden']), select, textarea");
+    if (firstFocusable) firstFocusable.focus();
 }
 
 function closeModal(id) {
     const el = document.getElementById(id);
-    if (el) el.classList.remove("open");
+    if (!el) return;
+    el.classList.remove("open");
+    el.setAttribute("aria-hidden", "true");
+    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+        lastModalTrigger.focus();
+        lastModalTrigger = null;
+    }
 }
 
 function openPhotoZoom(srcUrl) {

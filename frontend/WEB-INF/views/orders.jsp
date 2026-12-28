@@ -17,9 +17,11 @@
 %>
 
 <div class="container">
-    <div class="poster-banner-wrap">
-        <span class="poster-subtag">CHECKOUT MULTI-PAKET &bull; UPLOAD FOTO BUKTI TRANSFER</span>
-        <h2 style="color:var(--navy-poster); font-size:1.85rem;">Pendaftaran Paket &amp; Validasi Pembayaran</h2>
+    <div class="page-header">
+        <div>
+            <h1>Pendaftaran Paket &amp; Validasi Pembayaran</h1>
+            <p class="page-lead">Pilih satu atau gabungan paket, lalu unggah foto bukti transfer untuk mengaktifkan akses LMS.</p>
+        </div>
     </div>
 
     <% if ("STUDENT".equals(navUser.getRoleName())) { %>
@@ -27,96 +29,97 @@
         <input type="hidden" name="action" value="create">
         <input type="hidden" id="hiddenOneOnOneMode" name="participationMode" value="<%= CurrencyUtil.escapeHtml(selectedMode) %>">
 
-        <!-- KIRI: PILIH 1 ATAU LEBIH PAKET -->
-        <div class="card reveal">
-            <h3 style="color:var(--navy-poster); margin-bottom:0.85rem;">1. Pilih 1 atau Lebih Paket Layanan</h3>
+        <!-- KIRI: PILIH PAKET -->
+        <section class="card card-elevated">
+            <h2 style="font-size:1.25rem; margin-bottom:1rem;">1. Pilih Paket Layanan</h2>
 
-            <label class="pkg-poster-card" style="padding:1rem; margin-bottom:0.85rem; cursor:pointer;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                    <div style="display:flex; align-items:center; gap:0.65rem;">
-                        <input type="checkbox" name="selectedPackages" value="PROOFREADING" <%= preselected.contains("PROOFREADING") ? "checked" : "" %> style="width:19px; height:19px; accent-color:var(--blue-poster);">
-                        <div>
-                            <strong style="color:var(--blue-poster);">01. Proofreading (1x Revisi)</strong>
-                            <div style="font-size:0.8rem; color:var(--text-muted);">Tarif sesuai jumlah halaman (mulai Rp20.000)</div>
-                        </div>
-                    </div>
-                    <strong id="proofPriceResult" style="color:var(--blue-poster);">Rp20.000</strong>
-                </div>
-                <div id="checkoutPageWrap" style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px dashed var(--border-card);">
-                    <label style="font-size:0.82rem; font-weight:700;">Jumlah Halaman Naskah:</label>
-                    <div style="display:flex; gap:0.6rem; align-items:center; margin-top:0.35rem;">
-                        <input type="range" id="proofPageRange" min="1" max="40" value="<%= CurrencyUtil.escapeHtml(selectedPages) %>" style="flex:1; accent-color:var(--blue-poster);">
-                        <input type="number" id="proofPageInput" name="pageCount" class="form-control" min="1" value="<%= CurrencyUtil.escapeHtml(selectedPages) %>" style="width:85px;">
-                    </div>
-                    <small id="proofTierNote" style="color:var(--navy-poster); font-weight:700;"></small>
-                </div>
-            </label>
-
-            <label class="pkg-poster-card" style="padding:1rem; margin-bottom:0.85rem; cursor:pointer;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                    <div style="display:flex; align-items:center; gap:0.65rem;">
-                        <input type="checkbox" name="selectedPackages" value="REGULER_BATCH" <%= preselected.contains("REGULER_BATCH") ? "checked" : "" %> style="width:19px; height:19px; accent-color:var(--amber-poster);">
-                        <div>
-                            <strong style="color:#b45309;">02. Kelas Reguler / Batch (LMS)</strong>
-                            <div style="font-size:0.8rem; color:var(--text-muted);">Materi terstruktur, tugas, Forum Diskusi Lifetime LMS</div>
-                        </div>
-                    </div>
-                    <strong style="color:#b45309;">Rp20.000</strong>
-                </div>
-            </label>
-
-            <div class="pkg-poster-card" style="padding:1rem; margin-bottom:0.85rem;">
-                <label style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; cursor:pointer;">
-                    <div style="display:flex; align-items:center; gap:0.65rem;">
-                        <input type="checkbox" name="selectedPackages" value="ONE_ON_ONE" <%= preselected.contains("ONE_ON_ONE") ? "checked" : "" %> style="width:19px; height:19px; accent-color:var(--teal-poster);">
-                        <div>
-                            <strong style="color:var(--teal-poster);">03. Kelas One on One Mentoring</strong>
-                            <div style="font-size:0.8rem; color:var(--text-muted);">Room Chat Privat Mentor, 3x Sesi @1 jam, Timeline, 2x Proofreading</div>
-                        </div>
-                    </div>
-                    <strong id="oneOnOnePrice" style="color:var(--teal-poster);"><%= "TIM".equals(selectedMode) ? "Rp80.000" : "Rp65.000" %></strong>
+            <div class="checkout-pkg-option">
+                <label class="checkout-pkg-head" for="chkProofreading">
+                    <span class="checkout-pkg-left">
+                        <input type="checkbox" id="chkProofreading" name="selectedPackages" value="PROOFREADING" <%= preselected.contains("PROOFREADING") ? "checked" : "" %> style="accent-color:var(--cobalt);">
+                        <span>
+                            <strong style="color:var(--cobalt-hover); display:block;">01. Proofreading (1x Revisi)</strong>
+                            <span style="font-size:0.84rem; color:var(--text-muted);">Tarif menyesuaikan jumlah halaman naskah (mulai Rp20.000)</span>
+                        </span>
+                    </span>
+                    <strong id="proofPriceResult" style="color:var(--cobalt); white-space:nowrap;">Rp20.000</strong>
                 </label>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:0.75rem;">
-                    <button type="button" class="btn btn-sm <%= !"TIM".equals(selectedMode) ? "btn-primary" : "btn-outline" %>" data-oneonone-mode="INDIVIDU">Individu (Rp65.000)</button>
-                    <button type="button" class="btn btn-sm <%= "TIM".equals(selectedMode) ? "btn-teal" : "btn-outline" %>" data-oneonone-mode="TIM">Tim (Rp80.000)</button>
+                <div id="checkoutPageWrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
+                    <label for="proofPageInput" style="font-size:0.84rem; font-weight:700; color:var(--navy); display:block; margin-bottom:0.35rem;">Jumlah Halaman Naskah</label>
+                    <div class="calc-row">
+                        <input type="range" id="proofPageRange" class="calc-range" min="1" max="40" value="<%= CurrencyUtil.escapeHtml(selectedPages) %>" style="flex:1; margin:0;" aria-label="Slider jumlah halaman">
+                        <input type="number" id="proofPageInput" name="pageCount" inputmode="numeric" class="form-control" min="1" value="<%= CurrencyUtil.escapeHtml(selectedPages) %>" style="width:88px;">
+                    </div>
+                    <div id="proofTierNote" style="font-size:0.8rem; font-weight:600; color:var(--text-muted); margin-top:0.35rem;"></div>
+                </div>
+            </div>
+
+            <div class="checkout-pkg-option">
+                <label class="checkout-pkg-head" for="chkReguler">
+                    <span class="checkout-pkg-left">
+                        <input type="checkbox" id="chkReguler" name="selectedPackages" value="REGULER_BATCH" <%= preselected.contains("REGULER_BATCH") ? "checked" : "" %> style="accent-color:var(--gold-hover);">
+                        <span>
+                            <strong style="color:var(--gold-ink); display:block;">02. Kelas Reguler / Batch (LMS)</strong>
+                            <span style="font-size:0.84rem; color:var(--text-muted);">Materi terstruktur, tugas praktik, forum diskusi lifetime</span>
+                        </span>
+                    </span>
+                    <strong style="color:var(--gold-ink); white-space:nowrap;">Rp20.000</strong>
+                </label>
+            </div>
+
+            <div class="checkout-pkg-option">
+                <label class="checkout-pkg-head" for="chkOneOnOne">
+                    <span class="checkout-pkg-left">
+                        <input type="checkbox" id="chkOneOnOne" name="selectedPackages" value="ONE_ON_ONE" <%= preselected.contains("ONE_ON_ONE") ? "checked" : "" %> style="accent-color:var(--teal);">
+                        <span>
+                            <strong style="color:var(--teal-hover); display:block;">03. Kelas One on One Mentoring</strong>
+                            <span style="font-size:0.84rem; color:var(--text-muted);">Room Chat Privat, 3x sesi @1 jam, timeline, 2x proofreading</span>
+                        </span>
+                    </span>
+                    <strong id="oneOnOnePrice" style="color:var(--teal-hover); white-space:nowrap;"><%= "TIM".equals(selectedMode) ? "Rp80.000" : "Rp65.000" %></strong>
+                </label>
+
+                <div class="mode-switch-grid" style="margin-top:0.85rem; margin-bottom:0;" role="group" aria-label="Mode One on One">
+                    <button type="button" class="btn btn-sm <%= !"TIM".equals(selectedMode) ? "btn-primary" : "btn-outline" %>" data-oneonone-mode="INDIVIDU" aria-pressed="<%= !"TIM".equals(selectedMode) %>">Individu (Rp65.000)</button>
+                    <button type="button" class="btn btn-sm <%= "TIM".equals(selectedMode) ? "btn-teal" : "btn-outline" %>" data-oneonone-mode="TIM" aria-pressed="<%= "TIM".equals(selectedMode) %>">Tim (Rp80.000)</button>
                 </div>
 
-                <div id="checkoutTeamWrap" style="background:var(--teal-soft); padding:0.85rem; border-radius:12px; margin-top:0.75rem; display:none;">
+                <div id="checkoutTeamWrap" class="surface-subtle" style="margin-top:0.85rem; display:none;">
                     <div class="form-group">
-                        <label>Nama Tim Lomba (Agregasi)</label>
-                        <input type="text" name="teamName" class="form-control" placeholder="Contoh: Tim Inovator Nusantara">
+                        <label for="teamNameInput">Nama Tim Lomba</label>
+                        <input type="text" id="teamNameInput" name="teamName" class="form-control" placeholder="Masukkan nama tim lomba">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Nama Anggota Tim Lain (pisahkan koma)</label>
-                        <input type="text" name="memberNamesCsv" class="form-control" placeholder="Contoh: Siti Aminah, Budi Santoso">
+                        <label for="memberNamesInput">Nama Anggota Tim Lain (pisahkan koma)</label>
+                        <input type="text" id="memberNamesInput" name="memberNamesCsv" class="form-control" placeholder="Nama anggota 1, Nama anggota 2">
                     </div>
                 </div>
             </div>
 
-            <div style="background:var(--navy-poster); color:#fff; padding:1rem 1.2rem; border-radius:16px; display:flex; justify-content:space-between; align-items:center;">
-                <div>
-                    <small style="color:var(--yellow-poster); font-weight:700;">Penjumlahan Paket Terpilih:</small>
-                    <div id="multiSelectedSummary" style="font-size:0.85rem;">-</div>
+            <div class="checkout-summary-box dark-surface">
+                <div style="min-width:0; flex:1 1 200px;">
+                    <span class="sticky-cart-kicker">Penjumlahan Paket Terpilih</span>
+                    <div id="multiSelectedSummary" style="font-size:0.88rem; color:#e2e8f0; margin-top:0.15rem;">-</div>
                 </div>
-                <strong id="multiTotalDisplay" style="font-size:1.55rem; color:var(--yellow-poster);">Rp0</strong>
+                <strong id="multiTotalDisplay" class="sticky-total-amount">Rp0</strong>
             </div>
-        </div>
+        </section>
 
-        <!-- KANAN: INFO TRANSFER & UPLOAD FOTO BUKTI TRANSFER -->
-        <div class="card reveal">
-            <h3 style="color:var(--navy-poster); margin-bottom:0.85rem;">2. Pembayaran &amp; Upload Foto Bukti Transfer</h3>
+        <!-- KANAN: PEMBAYARAN & UPLOAD FOTO -->
+        <section class="card card-elevated">
+            <h2 style="font-size:1.25rem; margin-bottom:1rem;">2. Pembayaran &amp; Bukti Transfer</h2>
 
-            <div class="note-box-yellow" style="margin-bottom:1rem;">
+            <div class="note-box-yellow" style="margin-bottom:1.1rem;">
                 <strong>Rekening Resmi Gagasin.Aja:</strong><br>
-                • BCA: <strong>1234-567-890</strong> a.n. Gagasin Aja Edu<br>
-                • QRIS / DANA / GoPay: <strong>0812-3456-7890</strong> (Gagasin.Aja)
+                BCA: <strong>1234-567-890</strong> a.n. Gagasin Aja Edu<br>
+                QRIS / DANA / GoPay: <strong>0812-3456-7890</strong> (Gagasin.Aja)
             </div>
 
-            <div class="grid-2" style="gap:0.85rem;">
+            <div class="form-inline-row">
                 <div class="form-group">
-                    <label>Metode Transfer</label>
-                    <select name="paymentMethod" class="form-control">
+                    <label for="payMethodSelect">Metode Transfer</label>
+                    <select id="payMethodSelect" name="paymentMethod" class="form-control">
                         <option value="QRIS">QRIS Gagasin.Aja</option>
                         <option value="TRANSFER_BCA">Transfer Bank BCA</option>
                         <option value="TRANSFER_BRI">Transfer Bank BRI</option>
@@ -124,46 +127,45 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Kode Promo (Opsional)</label>
-                    <input type="text" id="multiPromoInput" name="promoCode" class="form-control" value="<%= CurrencyUtil.escapeHtml(selectedPromo) %>" placeholder="PEJUANG10 / GAGASIN5K">
+                    <label for="multiPromoInput">Kode Promo (Opsional)</label>
+                    <input type="text" id="multiPromoInput" name="promoCode" class="form-control" value="<%= CurrencyUtil.escapeHtml(selectedPromo) %>" placeholder="PEJUANG10 atau GAGASIN5K">
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Unggah Foto Bukti Transfer (JPG / PNG / WEBP)</label>
+                <label for="proofPhotoInput">Foto Bukti Transfer (JPG / PNG / WEBP)</label>
                 <label class="photo-upload-drop" for="proofPhotoInput">
-                    <strong style="color:var(--blue-poster); display:block;">Klik untuk Memilih Foto Bukti Transfer</strong>
-                    <small id="proofPhotoName" style="color:var(--text-muted);">Maksimal 6 MB (otomatis tampil pratinjau di bawah)</small>
-                    <input type="file" id="proofPhotoInput" name="proofPhoto" accept="image/*" required style="display:none;">
-                    <img id="proofPhotoPreview" class="photo-preview-img" alt="Pratinjau Bukti Transfer">
+                    <strong style="color:var(--cobalt-hover); display:block;">Pilih Foto Bukti Transfer dari Perangkat</strong>
+                    <span id="proofPhotoName" style="font-size:0.84rem; color:var(--text-muted); display:block; margin-top:0.2rem;">Maksimal 6 MB. Pratinjau muncul di bawah setelah file dipilih.</span>
+                    <input type="file" id="proofPhotoInput" name="proofPhoto" accept="image/*" required class="sr-only">
+                    <img id="proofPhotoPreview" class="photo-preview-img" alt="Pratinjau foto bukti transfer">
                 </label>
             </div>
 
             <div class="form-group">
-                <label>Catatan / Target Lomba (Opsional)</label>
-                <input type="text" name="notes" class="form-control" placeholder="Contoh: Target lomba PIMNAS / esai bulan depan">
+                <label for="orderNotesInput">Catatan / Target Lomba (Opsional)</label>
+                <input type="text" id="orderNotesInput" name="notes" class="form-control" placeholder="Contoh: Target lomba esai nasional bulan depan">
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesanan &amp; Foto Bukti Transfer →</button>
-        </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesanan &amp; Bukti Transfer</button>
+        </section>
     </form>
 
     <% if (teams != null && !teams.isEmpty()) { %>
-    <div class="card reveal" style="margin-bottom:1.75rem;">
-        <span class="badge badge-teal">TIM LOMBA SAYA (RELASI AGREGASI)</span>
-        <h3 style="color:var(--navy-poster); margin:0.4rem 0 0.85rem;">Daftar Tim Esai</h3>
+    <section class="card" style="margin-bottom:2rem;">
+        <h2 style="font-size:1.25rem; margin-bottom:1rem;">Daftar Tim Esai Saya</h2>
         <div class="grid-3">
             <% for (EssayTeam t : teams) { %>
-                <div style="padding:1rem; border:2px solid var(--border-card); border-radius:14px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <strong><%= CurrencyUtil.escapeHtml(t.getTeamName()) %></strong>
+                <div class="surface-subtle" style="border:1px solid var(--border-subtle);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                        <strong style="color:var(--navy);"><%= CurrencyUtil.escapeHtml(t.getTeamName()) %></strong>
                         <form method="post" action="<%= ctx %>/orders" onsubmit="return confirm('Bubarkan tim ini? Akun anggota tetap aman.');">
                             <input type="hidden" name="action" value="delete_team">
                             <input type="hidden" name="teamId" value="<%= t.getTeamId() %>">
                             <button type="submit" class="btn btn-sm btn-danger">Bubarkan</button>
                         </form>
                     </div>
-                    <ul class="facility-list" style="margin:0.5rem 0 0;">
+                    <ul class="facility-list" style="margin:0.65rem 0 0;">
                         <% for (EssayTeam.TeamMember m : t.getMembers()) { %>
                             <li><%= CurrencyUtil.escapeHtml(m.getMemberName()) %></li>
                         <% } %>
@@ -171,19 +173,19 @@
                 </div>
             <% } %>
         </div>
-    </div>
+    </section>
     <% } %>
     <% } %>
 
-    <!-- TABEL ORDER & VALIDASI ADMIN -->
-    <div class="card reveal">
-        <h3 style="color:var(--navy-poster); margin-bottom:0.85rem;">Riwayat Pesanan &amp; Foto Bukti Transfer</h3>
+    <!-- TABEL RIWAYAT ORDER -->
+    <section class="card">
+        <h2 style="font-size:1.25rem; margin-bottom:1rem;">Riwayat Pesanan &amp; Foto Bukti Transfer</h2>
         <div class="table-wrap">
             <table class="data-table">
                 <thead>
                     <tr>
                         <th>Invoice &amp; Peserta</th>
-                        <th>Daftar Paket Terpilih</th>
+                        <th>Paket Terpilih</th>
                         <th>Total</th>
                         <th>Foto Bukti Bayar</th>
                         <th>Status &amp; Aksi</th>
@@ -196,87 +198,91 @@
                            String pStatus = pay != null ? pay.getPaymentStatus() : "PENDING"; %>
                     <tr>
                         <td>
-                            <code><%= o.getOrderId() %></code><br>
-                            <strong><%= CurrencyUtil.escapeHtml(o.getStudentName()) %></strong>
-                            <% if (o.getTeamName() != null) { %><br><span class="badge badge-teal">Tim: <%= CurrencyUtil.escapeHtml(o.getTeamName()) %></span><% } %>
+                            <code><%= o.getOrderId() %></code>
+                            <div style="font-weight:700; color:var(--navy); margin-top:0.2rem;"><%= CurrencyUtil.escapeHtml(o.getStudentName()) %></div>
+                            <% if (o.getTeamName() != null) { %>
+                                <span class="badge badge-teal" style="margin-top:0.25rem;">Tim: <%= CurrencyUtil.escapeHtml(o.getTeamName()) %></span>
+                            <% } %>
                         </td>
                         <td>
                             <% if (!o.getItems().isEmpty()) {
                                    for (OrderItem it : o.getItems()) { %>
-                                <div style="margin-bottom:0.25rem;">
+                                <div style="margin-bottom:0.3rem; display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
                                     <span class="badge badge-blue"><%= CurrencyUtil.escapeHtml(it.getPackageLabel()) %></span>
-                                    <strong><%= CurrencyUtil.formatIDR(it.getSubtotal()) %></strong>
+                                    <span style="font-weight:700; font-size:0.86rem;"><%= CurrencyUtil.formatIDR(it.getSubtotal()) %></span>
                                 </div>
                             <%   }
                                } else { %>
                                 <span class="badge badge-blue"><%= o.getPackageCode() %> (<%= o.getParticipationMode() %>)</span>
                             <% } %>
                         </td>
-                        <td><strong style="font-size:1rem; color:var(--blue-poster);"><%= CurrencyUtil.formatIDR(o.getTotalAmount()) %></strong></td>
+                        <td><strong style="color:var(--cobalt);"><%= CurrencyUtil.formatIDR(o.getTotalAmount()) %></strong></td>
                         <td>
                             <% if (pay != null && pay.hasPhotoProof()) { %>
-                                <img src="<%= ctx %>/media/payment?file=<%= CurrencyUtil.escapeHtml(pay.getProofImagePath()) %>"
-                                     alt="Bukti Transfer"
-                                     onclick="openPhotoZoom('<%= ctx %>/media/payment?file=<%= CurrencyUtil.escapeHtml(pay.getProofImagePath()) %>')"
-                                     style="width:76px; height:76px; object-fit:cover; border-radius:10px; border:2px solid var(--border-card); cursor:zoom-in;">
-                                <br><small><%= CurrencyUtil.escapeHtml(pay.getPaymentMethod()) %></small>
+                                <button type="button" class="proof-thumb-btn"
+                                        onclick="openPhotoZoom('<%= ctx %>/media/payment?file=<%= CurrencyUtil.escapeHtml(pay.getProofImagePath()) %>')"
+                                        aria-label="Perbesar bukti transfer <%= o.getOrderId() %>">
+                                    <img src="<%= ctx %>/media/payment?file=<%= CurrencyUtil.escapeHtml(pay.getProofImagePath()) %>" alt="Bukti transfer <%= o.getOrderId() %>" width="72" height="72">
+                                </button>
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;"><%= CurrencyUtil.escapeHtml(pay.getPaymentMethod()) %></div>
                             <% } else { %>
-                                <small style="color:var(--text-muted);">Belum ada foto</small>
+                                <span style="font-size:0.84rem; color:var(--text-muted);">Belum ada foto</span>
                             <% } %>
                         </td>
                         <td>
                             <span class="badge <%= "VERIFIED".equals(pStatus) ? "badge-green" : ("REJECTED".equals(pStatus) ? "badge-red" : "badge-yellow") %>"><%= pStatus %></span>
-                            <div style="margin-top:0.5rem;">
+                            <div style="margin-top:0.55rem;">
                             <% if ("ADMIN".equals(navUser.getRoleName())) { %>
-                                <form method="post" action="<%= ctx %>/orders" style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                                <form method="post" action="<%= ctx %>/orders" style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
                                     <input type="hidden" name="orderId" value="<%= o.getOrderId() %>">
                                     <% if (!"VERIFIED".equals(pStatus)) { %>
-                                        <select name="mentorId" class="form-control" style="width:auto; padding:0.3rem; font-size:0.8rem;">
+                                        <label for="ordMentor-<%= o.getOrderId() %>" class="sr-only">Pilih Mentor</label>
+                                        <select id="ordMentor-<%= o.getOrderId() %>" name="mentorId" class="form-control" style="width:auto; min-height:38px; padding:0.3rem 0.55rem; font-size:0.85rem;">
                                             <% if (mentors != null) { for (Mentor m : mentors) { %>
                                                 <option value="<%= m.getUserId() %>"><%= CurrencyUtil.escapeHtml(m.getFullName()) %></option>
                                             <% } } %>
                                         </select>
+                                        <input type="hidden" name="decision" value="VERIFIED">
                                         <button type="submit" name="action" value="verify" onclick="this.form.decision.value='VERIFIED'" class="btn btn-sm btn-teal">Validasi &amp; Buka LMS</button>
                                         <button type="submit" name="action" value="verify" onclick="this.form.decision.value='REJECTED'" class="btn btn-sm btn-outline">Tolak</button>
-                                        <input type="hidden" name="decision" value="VERIFIED">
                                     <% } %>
                                     <button type="submit" name="action" value="delete" class="btn btn-sm btn-danger" onclick="return confirm('Hapus order ini?')">Hapus</button>
                                 </form>
                             <% } else if (o.canBeCancelled()) { %>
-                                <form method="post" action="<%= ctx %>/orders" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:0.35rem;">
+                                <form method="post" action="<%= ctx %>/orders" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:0.4rem;">
                                     <input type="hidden" name="orderId" value="<%= o.getOrderId() %>">
                                     <input type="hidden" name="paymentMethod" value="QRIS">
                                     <input type="hidden" name="notes" value="<%= CurrencyUtil.escapeHtml(o.getNotes()) %>">
-                                    <input type="file" name="proofPhoto" accept="image/*" style="font-size:0.75rem;">
-                                    <div style="display:flex; gap:0.35rem;">
+                                    <label for="reupload-<%= o.getOrderId() %>" class="sr-only">Pilih foto pengganti</label>
+                                    <input id="reupload-<%= o.getOrderId() %>" type="file" name="proofPhoto" accept="image/*" style="font-size:0.82rem;">
+                                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
                                         <button type="submit" name="action" value="update_proof" class="btn btn-sm btn-outline">Ganti Foto</button>
-                                        <button type="submit" name="action" value="delete" class="btn btn-sm btn-danger" onclick="return confirm('Batalkan pesanan ini?')">Batal</button>
+                                        <button type="submit" name="action" value="delete" class="btn btn-sm btn-danger" onclick="return confirm('Batalkan pesanan ini?')">Batalkan</button>
                                     </div>
                                 </form>
                             <% } else { %>
-                                <a href="<%= ctx %>/dashboard" class="btn btn-sm btn-teal">Buka Gagasin LMS →</a>
+                                <a href="<%= ctx %>/dashboard" class="btn btn-sm btn-teal">Buka Gagasin LMS</a>
                             <% } %>
                             </div>
                         </td>
                     </tr>
                 <%   }
                    } else { %>
-                    <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada pesanan tercatat.</td></tr>
+                    <tr><td colspan="5" style="text-align:center; padding:1.75rem; color:var(--text-muted);">Belum ada pesanan tercatat.</td></tr>
                 <% } %>
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
 </div>
 
-<!-- MODAL ZOOM FOTO BUKTI TRANSFER -->
-<div id="modalZoomPhoto" class="modal-backdrop" onclick="closeModal('modalZoomPhoto')">
-    <div class="modal-box" style="max-width:640px; text-align:center;" onclick="event.stopPropagation()">
-        <h3 style="margin-bottom:0.8rem; color:var(--navy-poster);">Pratinjau Foto Bukti Transfer</h3>
-        <img id="zoomModalImg" src="" alt="Bukti Transfer" style="max-width:100%; max-height:70vh; border-radius:12px;">
-        <div style="margin-top:0.85rem;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('modalZoomPhoto')">Tutup</button>
+<div id="modalZoomPhoto" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="orderZoomTitle">
+    <div class="modal-box" style="max-width:640px; text-align:center;">
+        <div class="modal-header">
+            <h3 id="orderZoomTitle">Pratinjau Foto Bukti Transfer</h3>
+            <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('modalZoomPhoto')">Tutup</button>
         </div>
+        <img id="zoomModalImg" src="" alt="Bukti transfer" style="max-width:100%; max-height:70dvh; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
     </div>
 </div>
 

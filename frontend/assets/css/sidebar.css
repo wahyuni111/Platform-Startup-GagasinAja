@@ -1,0 +1,388 @@
+/* ==========================================================================
+   AUTHENTICATED LMS APP SHELL (COLLAPSIBLE LEFT SIDEBAR + MOBILE SHEET)
+   ========================================================================== */
+body.has-sidebar {
+    display: block;
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100dvh;
+    width: 100%;
+    background: var(--bg-canvas);
+}
+
+.app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    width: 264px;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    z-index: 140;
+    transition: width var(--dur-med) var(--ease-out);
+}
+
+.app-sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    min-height: 68px;
+}
+
+.sidebar-collapse-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.sidebar-collapse-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--navy);
+    border-color: var(--cobalt);
+}
+
+.sidebar-nav {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0.85rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.sidebar-group-label {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0 0.65rem;
+    margin-bottom: 0.35rem;
+    white-space: nowrap;
+}
+
+.sidebar-group-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    position: relative;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.sidebar-link svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+    background: var(--bg-subtle);
+    color: var(--navy);
+}
+
+.sidebar-link:active {
+    background: var(--cobalt-tint);
+}
+
+.sidebar-link.active {
+    background: var(--cobalt-tint);
+    color: var(--cobalt-hover);
+    font-weight: 700;
+}
+
+.sidebar-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--cobalt);
+}
+
+.app-sidebar-footer {
+    padding: 0.85rem 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--bg-canvas);
+}
+
+.sidebar-user-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--navy);
+    min-width: 0;
+    transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.sidebar-user-card:hover {
+    border-color: var(--cobalt);
+    color: var(--navy);
+}
+
+.sidebar-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.sidebar-user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.sidebar-user-name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-user-role {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.sidebar-logout-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Collapsed Desktop Rail State */
+.app-shell.sidebar-collapsed .app-sidebar {
+    width: 78px;
+}
+
+.app-shell.sidebar-collapsed .app-sidebar-top {
+    flex-direction: column;
+    padding: 0.75rem 0.5rem;
+    gap: 0.55rem;
+}
+
+.app-shell.sidebar-collapsed .brand-text,
+.app-shell.sidebar-collapsed .sidebar-group-label,
+.app-shell.sidebar-collapsed .sidebar-link-label,
+.app-shell.sidebar-collapsed .sidebar-user-meta,
+.app-shell.sidebar-collapsed .sidebar-logout-label {
+    display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-link {
+    justify-content: center;
+    padding: 0.65rem;
+}
+
+.app-shell.sidebar-collapsed .sidebar-user-card {
+    justify-content: center;
+    padding: 0.45rem;
+}
+
+.app-shell.sidebar-collapsed .sidebar-collapse-btn svg {
+    transform: rotate(180deg);
+}
+
+/* Main Workspace Column */
+.app-workspace {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 68px;
+    padding: 0.65rem 1.5rem;
+    background: rgba(250, 248, 243, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.app-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.app-topbar-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.sidebar-mobile-trigger {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.sidebar-mobile-trigger:hover {
+    border-color: var(--cobalt);
+    background: var(--bg-subtle);
+}
+
+.sidebar-mobile-close {
+    display: none;
+    min-height: 38px;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--navy);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 25, 64, 0.52);
+    z-index: 135;
+}
+
+.sidebar-backdrop.open {
+    display: block;
+}
+
+.app-workspace .container {
+    max-width: 1120px;
+    padding: 1.75rem 1.5rem 2.5rem;
+}
+
+.app-workspace .footer {
+    padding: 1.5rem 1.5rem;
+    border-top-width: 3px;
+}
+
+@media (max-width: 980px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(296px, 86vw);
+        transform: translateX(-100%);
+        transition: transform var(--dur-med) var(--ease-out);
+        box-shadow: var(--shadow-modal);
+    }
+
+    .app-shell.sidebar-collapsed .app-sidebar {
+        width: min(296px, 86vw);
+    }
+
+    .app-shell.sidebar-collapsed .brand-text,
+    .app-shell.sidebar-collapsed .sidebar-group-label,
+    .app-shell.sidebar-collapsed .sidebar-link-label,
+    .app-shell.sidebar-collapsed .sidebar-user-meta,
+    .app-shell.sidebar-collapsed .sidebar-logout-label {
+        display: block;
+    }
+
+    .app-shell.sidebar-collapsed .app-sidebar-top {
+        flex-direction: row;
+        padding: 0.95rem 1rem;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-link {
+        justify-content: flex-start;
+        padding: 0.55rem 0.75rem;
+    }
+
+    .app-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-collapse-btn {
+        display: none;
+    }
+
+    .sidebar-mobile-trigger,
+    .sidebar-mobile-close {
+        display: inline-flex;
+    }
+
+    .app-topbar {
+        padding: 0.6rem 1rem;
+    }
+
+    .app-workspace .container {
+        padding: 1.35rem 1rem 2rem;
+    }
+}
